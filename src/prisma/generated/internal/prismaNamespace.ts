@@ -1705,6 +1705,7 @@ export const PeriodScalarFieldEnum = {
   startYear: 'startYear',
   endMonth: 'endMonth',
   endYear: 'endYear',
+  active: 'active',
   createdAt: 'createdAt'
 } as const
 
@@ -1714,6 +1715,7 @@ export type PeriodScalarFieldEnum = (typeof PeriodScalarFieldEnum)[keyof typeof 
 export const StudentScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  cedula: 'cedula',
   email: 'email',
   careerId: 'careerId',
   level: 'level',
@@ -1755,6 +1757,7 @@ export const ProjectDocumentScalarFieldEnum = {
   kind: 'kind',
   originalName: 'originalName',
   storedName: 'storedName',
+  driveFileId: 'driveFileId',
   size: 'size',
   sha256: 'sha256',
   uploadedById: 'uploadedById',

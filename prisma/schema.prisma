@@ -198,6 +198,8 @@ model Period {
   startYear  Int?
   endMonth   Int?
   endYear    Int?
+  /// Período en curso: solo uno a la vez y solo lo cambia el ADMIN. Los proyectos y estudiantes nuevos se registran en él.
+  active     Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
@@ -205,7 +207,8 @@ model Period {
 model Student {
   id             String   @id @default(uuid())
   name           String
-  email          String   @unique // correo institucional
+  cedula         String?  @unique // identificación del SGA (la plantilla del SGA no trae correo)
+  email          String?  @unique // correo institucional (opcional)
   careerId       String
   career         Career   @relation(fields: [careerId], references: [id])
   level          Int // 1 a 4
@@ -254,7 +257,8 @@ model ProjectDocument {
   project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   kind         String   @default("otro") // informe | presentacion | otro
   originalName String
-  storedName   String   @unique // nombre aleatorio en disco
+  storedName   String?  @unique // nombre aleatorio en disco (null si está en Drive)
+  driveFileId  String?  @unique // BE-10: id del archivo en Google Drive
   size         Int
   sha256       String
   uploadedById String?
