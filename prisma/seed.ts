@@ -365,14 +365,17 @@ async function main() {
     });
 
     // Docente encargado por carrera + nivel (registra los proyectos de esos estudiantes)
+    // Por período: el anterior y el activo (al crear un período nuevo se copian las del anterior)
+    const periods = await prisma.period.findMany({ orderBy: [{ startYear: "asc" }, { startMonth: "asc" }] });
+    const cohorts = [
+        { careerId: careers[0].id, level: 1, teacherId: teacher1.id },
+        { careerId: careers[0].id, level: 2, teacherId: teacher1.id },
+        { careerId: careers[0].id, level: 3, teacherId: teacher2.id },
+        { careerId: careers[0].id, level: 4, teacherId: teacher2.id },
+        { careerId: careers[1].id, level: 1, teacherId: teacher2.id },
+    ];
     await prisma.teacherAssignment.createMany({
-        data: [
-            { careerId: careers[0].id, level: 1, teacherId: teacher1.id },
-            { careerId: careers[0].id, level: 2, teacherId: teacher1.id },
-            { careerId: careers[0].id, level: 3, teacherId: teacher2.id },
-            { careerId: careers[0].id, level: 4, teacherId: teacher2.id },
-            { careerId: careers[1].id, level: 1, teacherId: teacher2.id },
-        ],
+        data: periods.flatMap((p) => cohorts.map((c) => ({ ...c, periodId: p.id }))),
     });
 
     console.log("✅ Created users:");

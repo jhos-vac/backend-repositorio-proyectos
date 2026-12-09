@@ -1,6 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { isAdmin } from 'src/common/access';
+import { activePeriodId } from 'src/common/active-period';
 import { institutionalEmailMessage, isInstitutionalEmail } from 'src/common/institutional-email';
 import { CreateStudentDto, StudentQueryDto, UpdateStudentDto } from './dto/student.dto';
 
@@ -20,8 +21,10 @@ const INCLUDE = {
 export class StudentsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private cohortsOf(teacherId: string): Promise<Cohort[]> {
-    return this.prisma.teacherAssignment.findMany({ where: { teacherId }, select: { careerId: true, level: true } });
+  private async cohortsOf(teacherId: string): Promise<Cohort[]> {
+    const periodId = await activePeriodId(this.prisma);
+    if (!periodId) return [];
+    return this.prisma.teacherAssignment.findMany({ where: { teacherId, periodId }, select: { careerId: true, level: true } });
   }
 
   /** Filtro de los estudiantes que el usuario puede ver (vacío = todos). */

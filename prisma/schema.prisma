@@ -32,6 +32,9 @@ model User {
   // --- NUEVO CAMPO PARA CAMBIO DE CONTRASEÑA OBLIGATORIO ---
   needsPasswordChange Boolean @default(false)
 
+  // Docente activo: si está inactivo no puede entrar y no pasa al período siguiente
+  active Boolean @default(true)
+
   // Se incrementa para revocar todos los JWT emitidos (cambio de clave, logout)
   tokenVersion Int @default(0)
 
@@ -110,6 +113,8 @@ model Project {
   problems        String?
   summary         String?
   objectives      String[]
+  // Continuidad: objetivos de las etapas anteriores (se conservan; los nuevos van en objectives)
+  previousObjectives String[] @default([])
   cycle           String?
   academic_period String?
   deliverables    String[] @default([])
@@ -201,6 +206,8 @@ model Period {
   /// Período en curso: solo uno a la vez y solo lo cambia el ADMIN. Los proyectos y estudiantes nuevos se registran en él.
   active     Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  assignments TeacherAssignment[]
 }
 
 /// Estudiante sin cuenta (no inicia sesión): lo administra el docente de su carrera y nivel, o el ADMIN.
@@ -239,6 +246,9 @@ model ProjectStudent {
 /// Docente encargado de una carrera + nivel: acepta y revisa los proyectos de esos estudiantes.
 model TeacherAssignment {
   id        String   @id @default(uuid())
+  // Las asignaciones son por período: al crear uno nuevo se copian las del anterior
+  periodId  String
+  period    Period   @relation(fields: [periodId], references: [id], onDelete: Cascade)
   careerId  String
   career    Career   @relation(fields: [careerId], references: [id], onDelete: Cascade)
   level     Int
@@ -247,7 +257,8 @@ model TeacherAssignment {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([careerId, level])
+  @@unique([periodId, careerId, level])
+  @@index([teacherId])
 }
 
 /// PDF de un proyecto (informe, presentación…). El archivo vive en el disco del servidor, fuera de /uploads.
@@ -256,6 +267,8 @@ model ProjectDocument {
   projectId    String
   project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   kind         String   @default("otro") // informe | presentacion | otro
+  title        String?  // título del documento agregado (si falta, se muestra el nombre del archivo)
+  description  String?
   originalName String
   storedName   String?  @unique // nombre aleatorio en disco (null si está en Drive)
   driveFileId  String?  @unique // BE-10: id del archivo en Google Drive

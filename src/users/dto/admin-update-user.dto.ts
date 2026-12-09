@@ -31,6 +31,10 @@ export class AdminUpdateUserDto {
   @IsOptional() @IsBoolean()
   needsPasswordChange?: boolean;
 
+  /** Activo o inactivo (el inactivo no entra al sistema ni pasa al período siguiente) */
+  @IsOptional() @IsBoolean()
+  active?: boolean;
+
   /** Restablece la contraseña a la inicial por defecto; el usuario deberá cambiarla al entrar */
   @IsOptional() @IsBoolean()
   resetPassword?: boolean;

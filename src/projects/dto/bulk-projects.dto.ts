@@ -56,6 +56,9 @@ export class BulkProjectRowDto {
   @IsOptional() @Transform(trim) @IsString() problems?: string;
   @IsOptional() @IsArray() @IsString({ each: true }) objectives?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) deliverables?: string[];
+
+  /** Habilidades o palabras clave (tecnologías, temas); las que no existen se crean. */
+  @IsOptional() @IsArray() @ArrayMaxSize(20) @IsString({ each: true }) @MaxLength(60, { each: true }) skills?: string[];
 }
 
 export class CreateProjectsDto {
