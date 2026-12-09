@@ -4,6 +4,10 @@ import { IsInt, IsOptional, IsUUID, Max, Min, ValidateIf } from 'class-validator
 export class SetAssignmentDto {
   @IsUUID() careerId: string;
 
+  /** Período (por defecto, el activo) */
+  @IsOptional() @IsUUID()
+  periodId?: string;
+
   @Type(() => Number) @IsInt() @Min(1) @Max(4)
   level: number;
 

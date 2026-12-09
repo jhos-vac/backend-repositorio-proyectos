@@ -51,6 +51,13 @@ export class UsersController {
   }
 
   /** Carga masiva de docentes (ADMIN): valida todas las filas y crea todas o ninguna. */
+  /** Plantilla de docentes con los datos actuales, para el período siguiente. */
+  @Get('teachers/export')
+  @Auth(ValidRoles.ADMIN)
+  exportTeachers() {
+    return this.usersService.exportTeachers();
+  }
+
   @Post('create-teachers')
   @Auth(ValidRoles.ADMIN)
   createTeachers(@Body() dto: CreateTeachersDto) {

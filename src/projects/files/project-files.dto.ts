@@ -8,6 +8,18 @@ export class UploadDocumentDto {
   @IsOptional()
   @IsIn(DOC_KINDS)
   kind?: (typeof DOC_KINDS)[number];
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() || undefined : value))
+  @IsString()
+  @MaxLength(150)
+  title?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() || undefined : value))
+  @IsString()
+  @MaxLength(1000)
+  description?: string;
 }
 
 export class CreateLinkDto {

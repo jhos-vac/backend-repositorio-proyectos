@@ -36,6 +36,7 @@ export type TeacherAssignmentSumAggregateOutputType = {
 
 export type TeacherAssignmentMinAggregateOutputType = {
   id: string | null
+  periodId: string | null
   careerId: string | null
   level: number | null
   teacherId: string | null
@@ -45,6 +46,7 @@ export type TeacherAssignmentMinAggregateOutputType = {
 
 export type TeacherAssignmentMaxAggregateOutputType = {
   id: string | null
+  periodId: string | null
   careerId: string | null
   level: number | null
   teacherId: string | null
@@ -54,6 +56,7 @@ export type TeacherAssignmentMaxAggregateOutputType = {
 
 export type TeacherAssignmentCountAggregateOutputType = {
   id: number
+  periodId: number
   careerId: number
   level: number
   teacherId: number
@@ -73,6 +76,7 @@ export type TeacherAssignmentSumAggregateInputType = {
 
 export type TeacherAssignmentMinAggregateInputType = {
   id?: true
+  periodId?: true
   careerId?: true
   level?: true
   teacherId?: true
@@ -82,6 +86,7 @@ export type TeacherAssignmentMinAggregateInputType = {
 
 export type TeacherAssignmentMaxAggregateInputType = {
   id?: true
+  periodId?: true
   careerId?: true
   level?: true
   teacherId?: true
@@ -91,6 +96,7 @@ export type TeacherAssignmentMaxAggregateInputType = {
 
 export type TeacherAssignmentCountAggregateInputType = {
   id?: true
+  periodId?: true
   careerId?: true
   level?: true
   teacherId?: true
@@ -187,6 +193,7 @@ export type TeacherAssignmentGroupByArgs<ExtArgs extends runtime.Types.Extension
 
 export type TeacherAssignmentGroupByOutputType = {
   id: string
+  periodId: string
   careerId: string
   level: number
   teacherId: string
@@ -219,43 +226,50 @@ export type TeacherAssignmentWhereInput = {
   OR?: Prisma.TeacherAssignmentWhereInput[]
   NOT?: Prisma.TeacherAssignmentWhereInput | Prisma.TeacherAssignmentWhereInput[]
   id?: Prisma.StringFilter<"TeacherAssignment"> | string
+  periodId?: Prisma.StringFilter<"TeacherAssignment"> | string
   careerId?: Prisma.StringFilter<"TeacherAssignment"> | string
   level?: Prisma.IntFilter<"TeacherAssignment"> | number
   teacherId?: Prisma.StringFilter<"TeacherAssignment"> | string
   createdAt?: Prisma.DateTimeFilter<"TeacherAssignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TeacherAssignment"> | Date | string
+  period?: Prisma.XOR<Prisma.PeriodScalarRelationFilter, Prisma.PeriodWhereInput>
   career?: Prisma.XOR<Prisma.CareerScalarRelationFilter, Prisma.CareerWhereInput>
   teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type TeacherAssignmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  periodId?: Prisma.SortOrder
   careerId?: Prisma.SortOrder
   level?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  period?: Prisma.PeriodOrderByWithRelationInput
   career?: Prisma.CareerOrderByWithRelationInput
   teacher?: Prisma.UserOrderByWithRelationInput
 }
 
 export type TeacherAssignmentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  careerId_level?: Prisma.TeacherAssignmentCareerIdLevelCompoundUniqueInput
+  periodId_careerId_level?: Prisma.TeacherAssignmentPeriodIdCareerIdLevelCompoundUniqueInput
   AND?: Prisma.TeacherAssignmentWhereInput | Prisma.TeacherAssignmentWhereInput[]
   OR?: Prisma.TeacherAssignmentWhereInput[]
   NOT?: Prisma.TeacherAssignmentWhereInput | Prisma.TeacherAssignmentWhereInput[]
+  periodId?: Prisma.StringFilter<"TeacherAssignment"> | string
   careerId?: Prisma.StringFilter<"TeacherAssignment"> | string
   level?: Prisma.IntFilter<"TeacherAssignment"> | number
   teacherId?: Prisma.StringFilter<"TeacherAssignment"> | string
   createdAt?: Prisma.DateTimeFilter<"TeacherAssignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TeacherAssignment"> | Date | string
+  period?: Prisma.XOR<Prisma.PeriodScalarRelationFilter, Prisma.PeriodWhereInput>
   career?: Prisma.XOR<Prisma.CareerScalarRelationFilter, Prisma.CareerWhereInput>
   teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "careerId_level">
+}, "id" | "periodId_careerId_level">
 
 export type TeacherAssignmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  periodId?: Prisma.SortOrder
   careerId?: Prisma.SortOrder
   level?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
@@ -273,6 +287,7 @@ export type TeacherAssignmentScalarWhereWithAggregatesInput = {
   OR?: Prisma.TeacherAssignmentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TeacherAssignmentScalarWhereWithAggregatesInput | Prisma.TeacherAssignmentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"TeacherAssignment"> | string
+  periodId?: Prisma.StringWithAggregatesFilter<"TeacherAssignment"> | string
   careerId?: Prisma.StringWithAggregatesFilter<"TeacherAssignment"> | string
   level?: Prisma.IntWithAggregatesFilter<"TeacherAssignment"> | number
   teacherId?: Prisma.StringWithAggregatesFilter<"TeacherAssignment"> | string
@@ -285,12 +300,14 @@ export type TeacherAssignmentCreateInput = {
   level: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  period: Prisma.PeriodCreateNestedOneWithoutAssignmentsInput
   career: Prisma.CareerCreateNestedOneWithoutTeacherAssignmentsInput
   teacher: Prisma.UserCreateNestedOneWithoutTeachingAssignmentsInput
 }
 
 export type TeacherAssignmentUncheckedCreateInput = {
   id?: string
+  periodId: string
   careerId: string
   level: number
   teacherId: string
@@ -303,12 +320,14 @@ export type TeacherAssignmentUpdateInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  period?: Prisma.PeriodUpdateOneRequiredWithoutAssignmentsNestedInput
   career?: Prisma.CareerUpdateOneRequiredWithoutTeacherAssignmentsNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutTeachingAssignmentsNestedInput
 }
 
 export type TeacherAssignmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
   careerId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -318,6 +337,7 @@ export type TeacherAssignmentUncheckedUpdateInput = {
 
 export type TeacherAssignmentCreateManyInput = {
   id?: string
+  periodId: string
   careerId: string
   level: number
   teacherId: string
@@ -334,6 +354,7 @@ export type TeacherAssignmentUpdateManyMutationInput = {
 
 export type TeacherAssignmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
   careerId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -351,13 +372,15 @@ export type TeacherAssignmentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type TeacherAssignmentCareerIdLevelCompoundUniqueInput = {
+export type TeacherAssignmentPeriodIdCareerIdLevelCompoundUniqueInput = {
+  periodId: string
   careerId: string
   level: number
 }
 
 export type TeacherAssignmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  periodId?: Prisma.SortOrder
   careerId?: Prisma.SortOrder
   level?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
@@ -371,6 +394,7 @@ export type TeacherAssignmentAvgOrderByAggregateInput = {
 
 export type TeacherAssignmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  periodId?: Prisma.SortOrder
   careerId?: Prisma.SortOrder
   level?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
@@ -380,6 +404,7 @@ export type TeacherAssignmentMaxOrderByAggregateInput = {
 
 export type TeacherAssignmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  periodId?: Prisma.SortOrder
   careerId?: Prisma.SortOrder
   level?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
@@ -475,16 +500,60 @@ export type TeacherAssignmentUncheckedUpdateManyWithoutCareerNestedInput = {
   deleteMany?: Prisma.TeacherAssignmentScalarWhereInput | Prisma.TeacherAssignmentScalarWhereInput[]
 }
 
+export type TeacherAssignmentCreateNestedManyWithoutPeriodInput = {
+  create?: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput> | Prisma.TeacherAssignmentCreateWithoutPeriodInput[] | Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput[]
+  connectOrCreate?: Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput | Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput[]
+  createMany?: Prisma.TeacherAssignmentCreateManyPeriodInputEnvelope
+  connect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+}
+
+export type TeacherAssignmentUncheckedCreateNestedManyWithoutPeriodInput = {
+  create?: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput> | Prisma.TeacherAssignmentCreateWithoutPeriodInput[] | Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput[]
+  connectOrCreate?: Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput | Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput[]
+  createMany?: Prisma.TeacherAssignmentCreateManyPeriodInputEnvelope
+  connect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+}
+
+export type TeacherAssignmentUpdateManyWithoutPeriodNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput> | Prisma.TeacherAssignmentCreateWithoutPeriodInput[] | Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput[]
+  connectOrCreate?: Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput | Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput[]
+  upsert?: Prisma.TeacherAssignmentUpsertWithWhereUniqueWithoutPeriodInput | Prisma.TeacherAssignmentUpsertWithWhereUniqueWithoutPeriodInput[]
+  createMany?: Prisma.TeacherAssignmentCreateManyPeriodInputEnvelope
+  set?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  delete?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  connect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  update?: Prisma.TeacherAssignmentUpdateWithWhereUniqueWithoutPeriodInput | Prisma.TeacherAssignmentUpdateWithWhereUniqueWithoutPeriodInput[]
+  updateMany?: Prisma.TeacherAssignmentUpdateManyWithWhereWithoutPeriodInput | Prisma.TeacherAssignmentUpdateManyWithWhereWithoutPeriodInput[]
+  deleteMany?: Prisma.TeacherAssignmentScalarWhereInput | Prisma.TeacherAssignmentScalarWhereInput[]
+}
+
+export type TeacherAssignmentUncheckedUpdateManyWithoutPeriodNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput> | Prisma.TeacherAssignmentCreateWithoutPeriodInput[] | Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput[]
+  connectOrCreate?: Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput | Prisma.TeacherAssignmentCreateOrConnectWithoutPeriodInput[]
+  upsert?: Prisma.TeacherAssignmentUpsertWithWhereUniqueWithoutPeriodInput | Prisma.TeacherAssignmentUpsertWithWhereUniqueWithoutPeriodInput[]
+  createMany?: Prisma.TeacherAssignmentCreateManyPeriodInputEnvelope
+  set?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  delete?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  connect?: Prisma.TeacherAssignmentWhereUniqueInput | Prisma.TeacherAssignmentWhereUniqueInput[]
+  update?: Prisma.TeacherAssignmentUpdateWithWhereUniqueWithoutPeriodInput | Prisma.TeacherAssignmentUpdateWithWhereUniqueWithoutPeriodInput[]
+  updateMany?: Prisma.TeacherAssignmentUpdateManyWithWhereWithoutPeriodInput | Prisma.TeacherAssignmentUpdateManyWithWhereWithoutPeriodInput[]
+  deleteMany?: Prisma.TeacherAssignmentScalarWhereInput | Prisma.TeacherAssignmentScalarWhereInput[]
+}
+
 export type TeacherAssignmentCreateWithoutTeacherInput = {
   id?: string
   level: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  period: Prisma.PeriodCreateNestedOneWithoutAssignmentsInput
   career: Prisma.CareerCreateNestedOneWithoutTeacherAssignmentsInput
 }
 
 export type TeacherAssignmentUncheckedCreateWithoutTeacherInput = {
   id?: string
+  periodId: string
   careerId: string
   level: number
   createdAt?: Date | string
@@ -522,6 +591,7 @@ export type TeacherAssignmentScalarWhereInput = {
   OR?: Prisma.TeacherAssignmentScalarWhereInput[]
   NOT?: Prisma.TeacherAssignmentScalarWhereInput | Prisma.TeacherAssignmentScalarWhereInput[]
   id?: Prisma.StringFilter<"TeacherAssignment"> | string
+  periodId?: Prisma.StringFilter<"TeacherAssignment"> | string
   careerId?: Prisma.StringFilter<"TeacherAssignment"> | string
   level?: Prisma.IntFilter<"TeacherAssignment"> | number
   teacherId?: Prisma.StringFilter<"TeacherAssignment"> | string
@@ -534,11 +604,13 @@ export type TeacherAssignmentCreateWithoutCareerInput = {
   level: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  period: Prisma.PeriodCreateNestedOneWithoutAssignmentsInput
   teacher: Prisma.UserCreateNestedOneWithoutTeachingAssignmentsInput
 }
 
 export type TeacherAssignmentUncheckedCreateWithoutCareerInput = {
   id?: string
+  periodId: string
   level: number
   teacherId: string
   createdAt?: Date | string
@@ -571,8 +643,53 @@ export type TeacherAssignmentUpdateManyWithWhereWithoutCareerInput = {
   data: Prisma.XOR<Prisma.TeacherAssignmentUpdateManyMutationInput, Prisma.TeacherAssignmentUncheckedUpdateManyWithoutCareerInput>
 }
 
+export type TeacherAssignmentCreateWithoutPeriodInput = {
+  id?: string
+  level: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  career: Prisma.CareerCreateNestedOneWithoutTeacherAssignmentsInput
+  teacher: Prisma.UserCreateNestedOneWithoutTeachingAssignmentsInput
+}
+
+export type TeacherAssignmentUncheckedCreateWithoutPeriodInput = {
+  id?: string
+  careerId: string
+  level: number
+  teacherId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TeacherAssignmentCreateOrConnectWithoutPeriodInput = {
+  where: Prisma.TeacherAssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput>
+}
+
+export type TeacherAssignmentCreateManyPeriodInputEnvelope = {
+  data: Prisma.TeacherAssignmentCreateManyPeriodInput | Prisma.TeacherAssignmentCreateManyPeriodInput[]
+  skipDuplicates?: boolean
+}
+
+export type TeacherAssignmentUpsertWithWhereUniqueWithoutPeriodInput = {
+  where: Prisma.TeacherAssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.TeacherAssignmentUpdateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedUpdateWithoutPeriodInput>
+  create: Prisma.XOR<Prisma.TeacherAssignmentCreateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedCreateWithoutPeriodInput>
+}
+
+export type TeacherAssignmentUpdateWithWhereUniqueWithoutPeriodInput = {
+  where: Prisma.TeacherAssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.TeacherAssignmentUpdateWithoutPeriodInput, Prisma.TeacherAssignmentUncheckedUpdateWithoutPeriodInput>
+}
+
+export type TeacherAssignmentUpdateManyWithWhereWithoutPeriodInput = {
+  where: Prisma.TeacherAssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.TeacherAssignmentUpdateManyMutationInput, Prisma.TeacherAssignmentUncheckedUpdateManyWithoutPeriodInput>
+}
+
 export type TeacherAssignmentCreateManyTeacherInput = {
   id?: string
+  periodId: string
   careerId: string
   level: number
   createdAt?: Date | string
@@ -584,11 +701,13 @@ export type TeacherAssignmentUpdateWithoutTeacherInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  period?: Prisma.PeriodUpdateOneRequiredWithoutAssignmentsNestedInput
   career?: Prisma.CareerUpdateOneRequiredWithoutTeacherAssignmentsNestedInput
 }
 
 export type TeacherAssignmentUncheckedUpdateWithoutTeacherInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
   careerId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +716,7 @@ export type TeacherAssignmentUncheckedUpdateWithoutTeacherInput = {
 
 export type TeacherAssignmentUncheckedUpdateManyWithoutTeacherInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
   careerId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -605,6 +725,7 @@ export type TeacherAssignmentUncheckedUpdateManyWithoutTeacherInput = {
 
 export type TeacherAssignmentCreateManyCareerInput = {
   id?: string
+  periodId: string
   level: number
   teacherId: string
   createdAt?: Date | string
@@ -616,11 +737,13 @@ export type TeacherAssignmentUpdateWithoutCareerInput = {
   level?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  period?: Prisma.PeriodUpdateOneRequiredWithoutAssignmentsNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutTeachingAssignmentsNestedInput
 }
 
 export type TeacherAssignmentUncheckedUpdateWithoutCareerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -629,6 +752,43 @@ export type TeacherAssignmentUncheckedUpdateWithoutCareerInput = {
 
 export type TeacherAssignmentUncheckedUpdateManyWithoutCareerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodId?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TeacherAssignmentCreateManyPeriodInput = {
+  id?: string
+  careerId: string
+  level: number
+  teacherId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TeacherAssignmentUpdateWithoutPeriodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  career?: Prisma.CareerUpdateOneRequiredWithoutTeacherAssignmentsNestedInput
+  teacher?: Prisma.UserUpdateOneRequiredWithoutTeachingAssignmentsNestedInput
+}
+
+export type TeacherAssignmentUncheckedUpdateWithoutPeriodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  careerId?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TeacherAssignmentUncheckedUpdateManyWithoutPeriodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  careerId?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.IntFieldUpdateOperationsInput | number
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -639,39 +799,46 @@ export type TeacherAssignmentUncheckedUpdateManyWithoutCareerInput = {
 
 export type TeacherAssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  periodId?: boolean
   careerId?: boolean
   level?: boolean
   teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherAssignment"]>
 
 export type TeacherAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  periodId?: boolean
   careerId?: boolean
   level?: boolean
   teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherAssignment"]>
 
 export type TeacherAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  periodId?: boolean
   careerId?: boolean
   level?: boolean
   teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherAssignment"]>
 
 export type TeacherAssignmentSelectScalar = {
   id?: boolean
+  periodId?: boolean
   careerId?: boolean
   level?: boolean
   teacherId?: boolean
@@ -679,16 +846,19 @@ export type TeacherAssignmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TeacherAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "careerId" | "level" | "teacherId" | "createdAt" | "updatedAt", ExtArgs["result"]["teacherAssignment"]>
+export type TeacherAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "periodId" | "careerId" | "level" | "teacherId" | "createdAt" | "updatedAt", ExtArgs["result"]["teacherAssignment"]>
 export type TeacherAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type TeacherAssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type TeacherAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  period?: boolean | Prisma.PeriodDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -696,11 +866,13 @@ export type TeacherAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.
 export type $TeacherAssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TeacherAssignment"
   objects: {
+    period: Prisma.$PeriodPayload<ExtArgs>
     career: Prisma.$CareerPayload<ExtArgs>
     teacher: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    periodId: string
     careerId: string
     level: number
     teacherId: string
@@ -1100,6 +1272,7 @@ readonly fields: TeacherAssignmentFieldRefs;
  */
 export interface Prisma__TeacherAssignmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  period<T extends Prisma.PeriodDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PeriodDefaultArgs<ExtArgs>>): Prisma.Prisma__PeriodClient<runtime.Types.Result.GetResult<Prisma.$PeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   career<T extends Prisma.CareerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CareerDefaultArgs<ExtArgs>>): Prisma.Prisma__CareerClient<runtime.Types.Result.GetResult<Prisma.$CareerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   teacher<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1132,6 +1305,7 @@ export interface Prisma__TeacherAssignmentClient<T, Null = never, ExtArgs extend
  */
 export interface TeacherAssignmentFieldRefs {
   readonly id: Prisma.FieldRef<"TeacherAssignment", 'String'>
+  readonly periodId: Prisma.FieldRef<"TeacherAssignment", 'String'>
   readonly careerId: Prisma.FieldRef<"TeacherAssignment", 'String'>
   readonly level: Prisma.FieldRef<"TeacherAssignment", 'Int'>
   readonly teacherId: Prisma.FieldRef<"TeacherAssignment", 'String'>

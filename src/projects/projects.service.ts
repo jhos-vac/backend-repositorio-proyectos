@@ -11,6 +11,7 @@ import { UpdateProjectDto } from './dto/update-project.dto';
 import { ProjectQueryDto } from './dto/project-query.dto';
 import { BranchProjectDto } from './dto/branch-project.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { activePeriodId } from 'src/common/active-period';
 import { USER_OMIT } from 'src/common/sanitize';
 import { isAdmin } from 'src/common/access';
 import { unlinkQuiet } from './files/storage';
@@ -49,8 +50,10 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
 
   /** Pares carrera+nivel que el docente tiene asignados. */
   private async cohortsOf(teacherId: string) {
+    const periodId = await activePeriodId(this.prismaService);
+    if (!periodId) return [];
     return this.prismaService.teacherAssignment.findMany({
-      where: { teacherId },
+      where: { teacherId, periodId },
       select: { careerId: true, level: true },
     });
   }
@@ -74,8 +77,10 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
   /** ¿El docente tiene asignada esta carrera y nivel? */
   private async isAssigned(user: AuthUser, careerId: string, level: number | null | undefined) {
     if (!level) return false;
+    const periodId = await activePeriodId(this.prismaService);
+    if (!periodId) return false;
     const a = await this.prismaService.teacherAssignment.findFirst({
-      where: { teacherId: user.id, careerId, level },
+      where: { teacherId: user.id, careerId, level, periodId },
       select: { id: true },
     });
     return !!a;
@@ -430,9 +435,13 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
     }
     if (errors.length) throw new BadRequestException(errors);
 
+    // Habilidades o palabras clave: se usan las existentes (sin distinguir mayúsculas) y se crean las nuevas
+    const skillIds = await this.skillIdsFor(rows.flatMap((r) => r.skills ?? []), user);
+
     const created = await this.prismaService.$transaction(
       rows.map((row, i) => {
-        const { studentEmails: _e, modality, careerId, level, ...rest } = row;
+        const { studentEmails: _e, skills, modality, careerId, level, ...rest } = row;
+        const mine = Array.from(new Set((skills ?? []).map((k) => skillIds.get(k.trim().toLowerCase())).filter(Boolean))) as string[];
         return this.prismaService.project.create({
           data: {
             ...rest,
@@ -441,12 +450,35 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
             reviewStatus: 'approved',
             createdBy: user.id,
             students: { create: resolved[i].map((studentId) => ({ studentId })) },
+            projectSkills: { create: mine.map((skillId) => ({ skillId })) },
           } as any,
           select: { id: true, name: true },
         });
       }),
     );
     return { created: created.length, projects: created };
+  }
+
+  /** Ids de las habilidades por nombre (en minúsculas); crea las que no existen. */
+  private async skillIdsFor(names: string[], user: AuthUser) {
+    const wanted = new Map<string, string>();
+    for (const n of names) {
+      const name = n.trim().replace(/\s+/g, ' ');
+      if (name) wanted.set(name.toLowerCase(), name);
+    }
+    const ids = new Map<string, string>();
+    if (!wanted.size) return ids;
+    const found = await this.prismaService.skills.findMany({
+      where: { OR: [...wanted.values()].map((name) => ({ name: { equals: name, mode: 'insensitive' as const } })) },
+      select: { id: true, name: true },
+    });
+    found.forEach((s) => ids.set(s.name.toLowerCase(), s.id));
+    for (const [key, name] of wanted) {
+      if (ids.has(key)) continue;
+      const s = await this.prismaService.skills.create({ data: { name, createdById: user.id }, select: { id: true } });
+      ids.set(key, s.id);
+    }
+    return ids;
   }
 
   /**
@@ -595,7 +627,9 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
         description: dto.description?.trim() || src.description,
         problems: src.problems,
         summary: src.summary,
-        objectives: src.objectives,
+        // Se conservan los objetivos de las etapas anteriores; los nuevos los define el docente
+        previousObjectives: [...(src.previousObjectives ?? []), ...(src.objectives ?? [])],
+        objectives: (dto.objectives ?? []).map((o) => o.trim()).filter(Boolean),
         cycle: src.cycle,
         academic_period,
         status: 'en progreso',

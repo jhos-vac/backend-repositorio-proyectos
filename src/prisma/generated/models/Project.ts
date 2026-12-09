@@ -97,6 +97,7 @@ export type ProjectCountAggregateOutputType = {
   problems: number
   summary: number
   objectives: number
+  previousObjectives: number
   cycle: number
   academic_period: number
   deliverables: number
@@ -189,6 +190,7 @@ export type ProjectCountAggregateInputType = {
   problems?: true
   summary?: true
   objectives?: true
+  previousObjectives?: true
   cycle?: true
   academic_period?: true
   deliverables?: true
@@ -304,6 +306,7 @@ export type ProjectGroupByOutputType = {
   problems: string | null
   summary: string | null
   objectives: string[]
+  previousObjectives: string[]
   cycle: string | null
   academic_period: string | null
   deliverables: string[]
@@ -355,6 +358,7 @@ export type ProjectWhereInput = {
   problems?: Prisma.StringNullableFilter<"Project"> | string | null
   summary?: Prisma.StringNullableFilter<"Project"> | string | null
   objectives?: Prisma.StringNullableListFilter<"Project">
+  previousObjectives?: Prisma.StringNullableListFilter<"Project">
   cycle?: Prisma.StringNullableFilter<"Project"> | string | null
   academic_period?: Prisma.StringNullableFilter<"Project"> | string | null
   deliverables?: Prisma.StringNullableListFilter<"Project">
@@ -393,6 +397,7 @@ export type ProjectOrderByWithRelationInput = {
   problems?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
   objectives?: Prisma.SortOrder
+  previousObjectives?: Prisma.SortOrder
   cycle?: Prisma.SortOrderInput | Prisma.SortOrder
   academic_period?: Prisma.SortOrderInput | Prisma.SortOrder
   deliverables?: Prisma.SortOrder
@@ -434,6 +439,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   problems?: Prisma.StringNullableFilter<"Project"> | string | null
   summary?: Prisma.StringNullableFilter<"Project"> | string | null
   objectives?: Prisma.StringNullableListFilter<"Project">
+  previousObjectives?: Prisma.StringNullableListFilter<"Project">
   cycle?: Prisma.StringNullableFilter<"Project"> | string | null
   academic_period?: Prisma.StringNullableFilter<"Project"> | string | null
   deliverables?: Prisma.StringNullableListFilter<"Project">
@@ -472,6 +478,7 @@ export type ProjectOrderByWithAggregationInput = {
   problems?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
   objectives?: Prisma.SortOrder
+  previousObjectives?: Prisma.SortOrder
   cycle?: Prisma.SortOrderInput | Prisma.SortOrder
   academic_period?: Prisma.SortOrderInput | Prisma.SortOrder
   deliverables?: Prisma.SortOrder
@@ -508,6 +515,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   problems?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   summary?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   objectives?: Prisma.StringNullableListFilter<"Project">
+  previousObjectives?: Prisma.StringNullableListFilter<"Project">
   cycle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   academic_period?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   deliverables?: Prisma.StringNullableListFilter<"Project">
@@ -536,6 +544,7 @@ export type ProjectCreateInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -570,6 +579,7 @@ export type ProjectUncheckedCreateInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -604,6 +614,7 @@ export type ProjectUpdateInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -638,6 +649,7 @@ export type ProjectUncheckedUpdateInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -672,6 +684,7 @@ export type ProjectCreateManyInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -700,6 +713,7 @@ export type ProjectUpdateManyMutationInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -724,6 +738,7 @@ export type ProjectUncheckedUpdateManyInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -775,6 +790,7 @@ export type ProjectCountOrderByAggregateInput = {
   problems?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   objectives?: Prisma.SortOrder
+  previousObjectives?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   academic_period?: Prisma.SortOrder
   deliverables?: Prisma.SortOrder
@@ -991,6 +1007,10 @@ export type ProjectCreateobjectivesInput = {
   set: string[]
 }
 
+export type ProjectCreatepreviousObjectivesInput = {
+  set: string[]
+}
+
 export type ProjectCreatedeliverablesInput = {
   set: string[]
 }
@@ -1016,6 +1036,11 @@ export type ProjectUncheckedCreateNestedManyWithoutParentInput = {
 }
 
 export type ProjectUpdateobjectivesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ProjectUpdatepreviousObjectivesInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -1142,6 +1167,7 @@ export type ProjectCreateWithoutReviewedByInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1175,6 +1201,7 @@ export type ProjectUncheckedCreateWithoutReviewedByInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1218,6 +1245,7 @@ export type ProjectCreateWithoutUserInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1251,6 +1279,7 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1313,6 +1342,7 @@ export type ProjectScalarWhereInput = {
   problems?: Prisma.StringNullableFilter<"Project"> | string | null
   summary?: Prisma.StringNullableFilter<"Project"> | string | null
   objectives?: Prisma.StringNullableListFilter<"Project">
+  previousObjectives?: Prisma.StringNullableListFilter<"Project">
   cycle?: Prisma.StringNullableFilter<"Project"> | string | null
   academic_period?: Prisma.StringNullableFilter<"Project"> | string | null
   deliverables?: Prisma.StringNullableListFilter<"Project">
@@ -1357,6 +1387,7 @@ export type ProjectCreateWithoutCareerInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1390,6 +1421,7 @@ export type ProjectUncheckedCreateWithoutCareerInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1449,6 +1481,7 @@ export type ProjectCreateWithoutBranchesInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1482,6 +1515,7 @@ export type ProjectUncheckedCreateWithoutBranchesInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1520,6 +1554,7 @@ export type ProjectCreateWithoutParentInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1553,6 +1588,7 @@ export type ProjectUncheckedCreateWithoutParentInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1607,6 +1643,7 @@ export type ProjectUpdateWithoutBranchesInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1640,6 +1677,7 @@ export type ProjectUncheckedUpdateWithoutBranchesInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1689,6 +1727,7 @@ export type ProjectCreateWithoutUserProjectsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1722,6 +1761,7 @@ export type ProjectUncheckedCreateWithoutUserProjectsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1771,6 +1811,7 @@ export type ProjectUpdateWithoutUserProjectsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1804,6 +1845,7 @@ export type ProjectUncheckedUpdateWithoutUserProjectsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1837,6 +1879,7 @@ export type ProjectCreateWithoutProjectSkillsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1870,6 +1913,7 @@ export type ProjectUncheckedCreateWithoutProjectSkillsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -1919,6 +1963,7 @@ export type ProjectUpdateWithoutProjectSkillsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1952,6 +1997,7 @@ export type ProjectUncheckedUpdateWithoutProjectSkillsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -1985,6 +2031,7 @@ export type ProjectCreateWithoutStudentsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2018,6 +2065,7 @@ export type ProjectUncheckedCreateWithoutStudentsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2067,6 +2115,7 @@ export type ProjectUpdateWithoutStudentsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2100,6 +2149,7 @@ export type ProjectUncheckedUpdateWithoutStudentsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2133,6 +2183,7 @@ export type ProjectCreateWithoutDocumentsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2166,6 +2217,7 @@ export type ProjectUncheckedCreateWithoutDocumentsInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2215,6 +2267,7 @@ export type ProjectUpdateWithoutDocumentsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2248,6 +2301,7 @@ export type ProjectUncheckedUpdateWithoutDocumentsInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2281,6 +2335,7 @@ export type ProjectCreateWithoutLinksInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2314,6 +2369,7 @@ export type ProjectUncheckedCreateWithoutLinksInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2363,6 +2419,7 @@ export type ProjectUpdateWithoutLinksInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2396,6 +2453,7 @@ export type ProjectUncheckedUpdateWithoutLinksInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2429,6 +2487,7 @@ export type ProjectCreateManyReviewedByInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2456,6 +2515,7 @@ export type ProjectCreateManyUserInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2483,6 +2543,7 @@ export type ProjectUpdateWithoutReviewedByInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2516,6 +2577,7 @@ export type ProjectUncheckedUpdateWithoutReviewedByInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2549,6 +2611,7 @@ export type ProjectUncheckedUpdateManyWithoutReviewedByInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2576,6 +2639,7 @@ export type ProjectUpdateWithoutUserInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2609,6 +2673,7 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2642,6 +2707,7 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2669,6 +2735,7 @@ export type ProjectCreateManyCareerInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2696,6 +2763,7 @@ export type ProjectUpdateWithoutCareerInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2729,6 +2797,7 @@ export type ProjectUncheckedUpdateWithoutCareerInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2762,6 +2831,7 @@ export type ProjectUncheckedUpdateManyWithoutCareerInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2789,6 +2859,7 @@ export type ProjectCreateManyParentInput = {
   problems?: string | null
   summary?: string | null
   objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
   cycle?: string | null
   academic_period?: string | null
   deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
@@ -2816,6 +2887,7 @@ export type ProjectUpdateWithoutParentInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2849,6 +2921,7 @@ export type ProjectUncheckedUpdateWithoutParentInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2882,6 +2955,7 @@ export type ProjectUncheckedUpdateManyWithoutParentInput = {
   problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
   cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
@@ -2985,6 +3059,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   problems?: boolean
   summary?: boolean
   objectives?: boolean
+  previousObjectives?: boolean
   cycle?: boolean
   academic_period?: boolean
   deliverables?: boolean
@@ -3024,6 +3099,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   problems?: boolean
   summary?: boolean
   objectives?: boolean
+  previousObjectives?: boolean
   cycle?: boolean
   academic_period?: boolean
   deliverables?: boolean
@@ -3056,6 +3132,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   problems?: boolean
   summary?: boolean
   objectives?: boolean
+  previousObjectives?: boolean
   cycle?: boolean
   academic_period?: boolean
   deliverables?: boolean
@@ -3088,6 +3165,7 @@ export type ProjectSelectScalar = {
   problems?: boolean
   summary?: boolean
   objectives?: boolean
+  previousObjectives?: boolean
   cycle?: boolean
   academic_period?: boolean
   deliverables?: boolean
@@ -3107,7 +3185,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "status" | "modality" | "problems" | "summary" | "objectives" | "cycle" | "academic_period" | "deliverables" | "startDate" | "endDate" | "createdBy" | "careerId" | "level" | "reviewStatus" | "reviewNote" | "reviewedById" | "reviewedAt" | "parentId" | "rootId" | "branchNumber" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "status" | "modality" | "problems" | "summary" | "objectives" | "previousObjectives" | "cycle" | "academic_period" | "deliverables" | "startDate" | "endDate" | "createdBy" | "careerId" | "level" | "reviewStatus" | "reviewNote" | "reviewedById" | "reviewedAt" | "parentId" | "rootId" | "branchNumber" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Project$userArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
@@ -3157,6 +3235,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     problems: string | null
     summary: string | null
     objectives: string[]
+    previousObjectives: string[]
     cycle: string | null
     academic_period: string | null
     deliverables: string[]
@@ -3615,6 +3694,7 @@ export interface ProjectFieldRefs {
   readonly problems: Prisma.FieldRef<"Project", 'String'>
   readonly summary: Prisma.FieldRef<"Project", 'String'>
   readonly objectives: Prisma.FieldRef<"Project", 'String[]'>
+  readonly previousObjectives: Prisma.FieldRef<"Project", 'String[]'>
   readonly cycle: Prisma.FieldRef<"Project", 'String'>
   readonly academic_period: Prisma.FieldRef<"Project", 'String'>
   readonly deliverables: Prisma.FieldRef<"Project", 'String[]'>

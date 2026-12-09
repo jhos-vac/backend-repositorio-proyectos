@@ -18,6 +18,8 @@ import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
 import { Prisma } from 'src/prisma/generated/client'; 
 import { USER_OMIT } from 'src/common/sanitize';
 import { DEFAULT_PASSWORD } from 'src/common/password';
+import { activePeriodId } from 'src/common/active-period';
+import { TeacherRowDto } from './dto/create-teachers.dto';
 import * as deepEmailValidator from 'deep-email-validator';
 import { promises as fs } from 'fs';
 import { join } from 'path';
@@ -150,60 +152,148 @@ export class UsersService extends BaseService<any, CreateUserDto, UpdateUserDto>
   }
 
   /**
-   * Carga masiva de docentes: primero valida TODAS las filas (dominio, correo,
-   * repetidos en el archivo o ya registrados, carrera) y, si alguna falla, no
-   * crea nada y devuelve la lista de errores. Si todas pasan, se insertan en
-   * una sola operación atómica.
+   * Carga masiva de docentes (plantilla: nombre, correo, carrera, niveles, estado).
+   * Los correos nuevos se crean con la clave inicial; los que ya son docentes se
+   * actualizan (sirve para reutilizar la plantilla exportada del período anterior).
+   * Los niveles se asignan en el período activo. Todo o nada: primero se validan
+   * todas las filas y, si alguna falla, no se aplica ninguna.
    */
-  async createTeachers(rows: CreateUserDto[]) {
+  async createTeachers(rows: TeacherRowDto[]) {
     const role = await this.prismaService.role.findFirst({ where: { name: 'TEACHER' } });
     if (!role) throw new InternalServerErrorException('Error: El rol TEACHER no existe.');
 
     const emails = rows.map((r) => r.email.trim().toLowerCase());
-    const [existing, careers] = await Promise.all([
-      this.prismaService.user.findMany({ where: { email: { in: emails } }, select: { email: true } }),
+    const periodId = await activePeriodId(this.prismaService);
+    const [existing, careers, held] = await Promise.all([
+      this.prismaService.user.findMany({ where: { email: { in: emails } }, select: { id: true, email: true, role: { select: { name: true } } } }),
       this.prismaService.career.findMany({ where: { id: { in: rows.map((r) => r.careerId) } }, select: { id: true } }),
+      periodId
+        ? this.prismaService.teacherAssignment.findMany({ where: { periodId }, select: { careerId: true, level: true, teacher: { select: { email: true, name: true } } } })
+        : Promise.resolve([]),
     ]);
-    const taken = new Set(existing.map((u) => u.email));
+    const byEmail = new Map(existing.map((u) => [u.email, u]));
     const careerIds = new Set(careers.map((c) => c.id));
+    const inFile = new Set(emails);
 
     const errors: string[] = [];
-    const seen = new Set<string>();
+    const seen = new Set<string>(); // correo|carrera: un docente puede tener una fila por carrera
+    const first = new Map<string, number>(); // primera fila de cada correo (define nombre, carrera principal y estado)
+    rows.forEach((_r, i) => { if (!first.has(emails[i])) first.set(emails[i], i); });
+    const claimed = new Map<string, string>(); // carrera|nivel -> correo que lo pide en el archivo
     for (const [i, row] of rows.entries()) {
       const email = emails[i];
       const label = `Fila ${i + 1} (${email})`;
+      const user = byEmail.get(email);
       if (!isInstitutionalEmail(email)) {
         errors.push(`${label}: ${institutionalEmailMessage()}`);
-      } else {
+      } else if (!user && first.get(email) === i) {
         try {
           await this.validateEmailDeep(email);
         } catch (e: any) {
           errors.push(`${label}: ${[].concat(e?.response?.message ?? e?.message).join(', ')}`);
         }
       }
-      if (seen.has(email)) errors.push(`${label}: el correo está repetido en el archivo.`);
-      if (taken.has(email)) errors.push(`${label}: ya existe un usuario con ese correo.`);
+      if (seen.has(`${email}|${row.careerId}`)) errors.push(`${label}: el correo está repetido con la misma carrera.`);
+      if (first.get(email) !== i && (rows[first.get(email)!].active !== false) !== (row.active !== false)) {
+        errors.push(`${label}: el mismo docente aparece como activo e inactivo.`);
+      }
+      if (user && user.role.name !== 'TEACHER') errors.push(`${label}: ese correo es de un usuario que no es docente.`);
       if (!careerIds.has(row.careerId)) errors.push(`${label}: la carrera no existe.`);
-      seen.add(email);
+      seen.add(`${email}|${row.careerId}`);
+
+      const levels = row.active === false ? [] : Array.from(new Set(row.levels ?? []));
+      if (levels.length && !periodId) errors.push(`${label}: no hay un período activo para asignar los niveles.`);
+      for (const level of levels) {
+        const key = `${row.careerId}|${level}`;
+        const other = claimed.get(key);
+        if (other) errors.push(`${label}: el nivel ${level} de esa carrera también lo tiene ${other} en el archivo.`);
+        claimed.set(key, email);
+        const h = held.find((a) => a.careerId === row.careerId && a.level === level);
+        if (h && h.teacher.email !== email && !inFile.has(h.teacher.email)) {
+          errors.push(`${label}: el nivel ${level} de esa carrera ya lo atiende ${h.teacher.name} en el período activo.`);
+        }
+      }
     }
     if (errors.length) throw new BadRequestException(errors);
 
-    const hashed = await bcrypt.hash(DEFAULT_PASSWORD, 12); // todas con la clave inicial
+    const hashed = await bcrypt.hash(DEFAULT_PASSWORD, 12); // los nuevos, con la clave inicial
+    let created = 0;
+    let updated = 0;
+    let assigned = 0;
     try {
-      const { count } = await this.prismaService.user.createMany({
-        data: rows.map((r, i) => ({
-          name: r.name.trim(),
-          email: emails[i],
-          password: hashed,
-          roleId: role.id,
-          careerId: r.careerId,
-          needsPasswordChange: true, // clave temporal: deben cambiarla al entrar
-        })),
+      await this.prismaService.$transaction(async (tx) => {
+        const ids: string[] = [];
+        const done = new Map<string, string>();
+        for (const [i, row] of rows.entries()) {
+          const email = emails[i];
+          if (done.has(email)) { ids.push(done.get(email)!); continue; } // fila extra (otra carrera)
+          const active = row.active !== false;
+          const user = byEmail.get(email);
+          if (user) {
+            await tx.user.update({
+              where: { id: user.id },
+              data: { name: row.name.trim(), careerId: row.careerId, active, ...(active ? {} : { tokenVersion: { increment: 1 } }) },
+            });
+            ids.push(user.id);
+            done.set(email, user.id);
+            updated++;
+          } else {
+            const u = await tx.user.create({
+              data: {
+                name: row.name.trim(), email, password: hashed, roleId: role.id, careerId: row.careerId,
+                needsPasswordChange: true, active,
+              },
+              select: { id: true },
+            });
+            ids.push(u.id);
+            done.set(email, u.id);
+            created++;
+          }
+        }
+        if (!periodId) return;
+        // En el período activo, cada docente del archivo queda exactamente con los niveles de su fila
+        await tx.teacherAssignment.deleteMany({ where: { periodId, teacherId: { in: [...new Set(ids)] } } });
+        for (const [i, row] of rows.entries()) {
+          if (row.active === false) continue;
+          for (const level of Array.from(new Set(row.levels ?? []))) {
+            await tx.teacherAssignment.deleteMany({ where: { periodId, careerId: row.careerId, level } });
+            await tx.teacherAssignment.create({ data: { periodId, careerId: row.careerId, level, teacherId: ids[i] } });
+            assigned++;
+          }
+        }
       });
-      return { created: count };
+      return { created, updated, assigned };
     } catch (error) {
       this.handleDBErrors(error);
     }
+  }
+
+  /** Plantilla de docentes llena con los datos actuales (niveles del período activo), para el período siguiente. */
+  async exportTeachers() {
+    const periodId = await activePeriodId(this.prismaService);
+    const teachers = await this.prismaService.user.findMany({
+      where: { role: { name: 'TEACHER' } },
+      select: {
+        name: true, email: true, active: true, career: { select: { name: true } },
+        teachingAssignments: { where: periodId ? { periodId } : { id: { in: [] } }, select: { careerId: true, level: true } },
+        careerId: true,
+      },
+      orderBy: { name: 'asc' },
+    });
+    const careerNames = new Map(
+      (await this.prismaService.career.findMany({ select: { id: true, name: true } })).map((c) => [c.id, c.name]),
+    );
+    return teachers.flatMap((t) => {
+      const byCareer = new Map<string, number[]>([[t.careerId, []]]);
+      for (const a of t.teachingAssignments) byCareer.set(a.careerId, [...(byCareer.get(a.careerId) ?? []), a.level]);
+      return [...byCareer].map(([careerId, levels]) => ({
+        nombre: t.name,
+        correo: t.email,
+        carrera: careerNames.get(careerId) ?? t.career.name,
+        niveles: levels.sort().join(', '),
+        estado: t.active ? 'activo' : 'inactivo',
+      }));
+    });
   }
 
 
@@ -372,6 +462,11 @@ export class UsersService extends BaseService<any, CreateUserDto, UpdateUserDto>
     if (newRoleName === 'TEACHER' || newRoleName === 'ADMIN') {
       // si deja de ser docente pierde sus asignaciones
     }
+    const deactivating = dto.active === false && user.active;
+    if (deactivating) {
+      if (id === actor.id) throw new ConflictException('No puedes desactivar tu propia cuenta.');
+      data.tokenVersion = { increment: 1 };
+    }
     if (password || dto.resetPassword) {
       data.password = await bcrypt.hash(password || DEFAULT_PASSWORD, 12);
       data.needsPasswordChange = dto.needsPasswordChange ?? true;
@@ -382,6 +477,10 @@ export class UsersService extends BaseService<any, CreateUserDto, UpdateUserDto>
       return await this.prismaService.$transaction(async (tx) => {
         if (data.roleId && user.role.name === 'TEACHER' && newRoleName !== 'TEACHER') {
           await tx.teacherAssignment.deleteMany({ where: { teacherId: id } });
+        }
+        if (deactivating) {
+          const periodId = await activePeriodId(tx);
+          if (periodId) await tx.teacherAssignment.deleteMany({ where: { teacherId: id, periodId } });
         }
         return tx.user.update({ where: { id }, data, include: { role: true, career: true }, omit: USER_OMIT });
       });

@@ -97,6 +97,7 @@ export const UserScalarFieldEnum = {
   isVerified: 'isVerified',
   activationToken: 'activationToken',
   needsPasswordChange: 'needsPasswordChange',
+  active: 'active',
   tokenVersion: 'tokenVersion',
   level: 'level',
   createdAt: 'createdAt',
@@ -158,6 +159,7 @@ export const ProjectScalarFieldEnum = {
   problems: 'problems',
   summary: 'summary',
   objectives: 'objectives',
+  previousObjectives: 'previousObjectives',
   cycle: 'cycle',
   academic_period: 'academic_period',
   deliverables: 'deliverables',
@@ -258,6 +260,7 @@ export type ProjectStudentScalarFieldEnum = (typeof ProjectStudentScalarFieldEnu
 
 export const TeacherAssignmentScalarFieldEnum = {
   id: 'id',
+  periodId: 'periodId',
   careerId: 'careerId',
   level: 'level',
   teacherId: 'teacherId',
@@ -272,6 +275,8 @@ export const ProjectDocumentScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
   kind: 'kind',
+  title: 'title',
+  description: 'description',
   originalName: 'originalName',
   storedName: 'storedName',
   driveFileId: 'driveFileId',

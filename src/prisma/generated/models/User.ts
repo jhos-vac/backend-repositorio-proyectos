@@ -49,6 +49,7 @@ export type UserMinAggregateOutputType = {
   isVerified: boolean | null
   activationToken: string | null
   needsPasswordChange: boolean | null
+  active: boolean | null
   tokenVersion: number | null
   level: number | null
   createdAt: Date | null
@@ -68,6 +69,7 @@ export type UserMaxAggregateOutputType = {
   isVerified: boolean | null
   activationToken: string | null
   needsPasswordChange: boolean | null
+  active: boolean | null
   tokenVersion: number | null
   level: number | null
   createdAt: Date | null
@@ -87,6 +89,7 @@ export type UserCountAggregateOutputType = {
   isVerified: number
   activationToken: number
   needsPasswordChange: number
+  active: number
   tokenVersion: number
   level: number
   createdAt: number
@@ -118,6 +121,7 @@ export type UserMinAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -137,6 +141,7 @@ export type UserMaxAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -156,6 +161,7 @@ export type UserCountAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -262,6 +268,7 @@ export type UserGroupByOutputType = {
   isVerified: boolean
   activationToken: string | null
   needsPasswordChange: boolean
+  active: boolean
   tokenVersion: number
   level: number | null
   createdAt: Date
@@ -304,6 +311,7 @@ export type UserWhereInput = {
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -332,6 +340,7 @@ export type UserOrderByWithRelationInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrderInput | Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -363,6 +372,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -391,6 +401,7 @@ export type UserOrderByWithAggregationInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrderInput | Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -418,6 +429,7 @@ export type UserScalarWhereWithAggregatesInput = {
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  active?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   tokenVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   level?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -435,6 +447,7 @@ export type UserCreateInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -463,6 +476,7 @@ export type UserUncheckedCreateInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -487,6 +501,7 @@ export type UserUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -515,6 +530,7 @@ export type UserUncheckedUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -541,6 +557,7 @@ export type UserCreateManyInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -558,6 +575,7 @@ export type UserUpdateManyMutationInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -577,6 +595,7 @@ export type UserUncheckedUpdateManyInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -596,6 +615,7 @@ export type UserCountOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -620,6 +640,7 @@ export type UserMaxOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -639,6 +660,7 @@ export type UserMinOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -909,6 +931,7 @@ export type UserCreateWithoutRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -935,6 +958,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -990,6 +1014,7 @@ export type UserScalarWhereInput = {
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -1007,6 +1032,7 @@ export type UserCreateWithoutCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1033,6 +1059,7 @@ export type UserUncheckedCreateWithoutCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1083,6 +1110,7 @@ export type UserCreateWithoutCreatedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1110,6 +1138,7 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1138,6 +1167,7 @@ export type UserCreateWithoutReviewedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1165,6 +1195,7 @@ export type UserUncheckedCreateWithoutReviewedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1204,6 +1235,7 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1231,6 +1263,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1265,6 +1298,7 @@ export type UserUpdateWithoutReviewedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1292,6 +1326,7 @@ export type UserUncheckedUpdateWithoutReviewedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1315,6 +1350,7 @@ export type UserCreateWithoutProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1342,6 +1378,7 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1381,6 +1418,7 @@ export type UserUpdateWithoutProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1408,6 +1446,7 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1431,6 +1470,7 @@ export type UserCreateWithoutCreatedSkillsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1458,6 +1498,7 @@ export type UserUncheckedCreateWithoutCreatedSkillsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1497,6 +1538,7 @@ export type UserUpdateWithoutCreatedSkillsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1524,6 +1566,7 @@ export type UserUncheckedUpdateWithoutCreatedSkillsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1547,6 +1590,7 @@ export type UserCreateWithoutTeachingAssignmentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1574,6 +1618,7 @@ export type UserUncheckedCreateWithoutTeachingAssignmentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1613,6 +1658,7 @@ export type UserUpdateWithoutTeachingAssignmentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1640,6 +1686,7 @@ export type UserUncheckedUpdateWithoutTeachingAssignmentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1663,6 +1710,7 @@ export type UserCreateWithoutUploadedDocumentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1690,6 +1738,7 @@ export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1729,6 +1778,7 @@ export type UserUpdateWithoutUploadedDocumentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1756,6 +1806,7 @@ export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1779,6 +1830,7 @@ export type UserCreateWithoutCreatedLinksInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1806,6 +1858,7 @@ export type UserUncheckedCreateWithoutCreatedLinksInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1845,6 +1898,7 @@ export type UserUpdateWithoutCreatedLinksInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1872,6 +1926,7 @@ export type UserUncheckedUpdateWithoutCreatedLinksInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1896,6 +1951,7 @@ export type UserCreateManyRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1913,6 +1969,7 @@ export type UserUpdateWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1939,6 +1996,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1964,6 +2022,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1982,6 +2041,7 @@ export type UserCreateManyCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1999,6 +2059,7 @@ export type UserUpdateWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2025,6 +2086,7 @@ export type UserUncheckedUpdateWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2050,6 +2112,7 @@ export type UserUncheckedUpdateManyWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2154,6 +2217,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2183,6 +2247,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2204,6 +2269,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2225,13 +2291,14 @@ export type UserSelectScalar = {
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "name" | "image" | "roleId" | "careerId" | "resetToken" | "resetTokenExpiry" | "isVerified" | "activationToken" | "needsPasswordChange" | "tokenVersion" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "name" | "image" | "roleId" | "careerId" | "resetToken" | "resetTokenExpiry" | "isVerified" | "activationToken" | "needsPasswordChange" | "active" | "tokenVersion" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
@@ -2279,6 +2346,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isVerified: boolean
     activationToken: string | null
     needsPasswordChange: boolean
+    active: boolean
     tokenVersion: number
     level: number | null
     createdAt: Date
@@ -2727,6 +2795,7 @@ export interface UserFieldRefs {
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly activationToken: Prisma.FieldRef<"User", 'String'>
   readonly needsPasswordChange: Prisma.FieldRef<"User", 'Boolean'>
+  readonly active: Prisma.FieldRef<"User", 'Boolean'>
   readonly tokenVersion: Prisma.FieldRef<"User", 'Int'>
   readonly level: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>

@@ -43,7 +43,7 @@ export class ProjectFilesService {
   async listDocuments(id: string, user: AuthUser) {
     await this.projects.findOne(id, user); // visibilidad del proyecto
     return this.prisma.project.findUnique({ where: { id } }).documents({
-      select: { id: true, kind: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
+      select: { id: true, kind: true, title: true, description: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -56,7 +56,8 @@ export class ProjectFilesService {
     return n.slice(-150);
   }
 
-  async upload(id: string, file: Express.Multer.File | undefined, kind: string | undefined, user: AuthUser) {
+  async upload(id: string, file: Express.Multer.File | undefined, meta: { kind?: string; title?: string; description?: string }, user: AuthUser) {
+    const { kind, title, description } = meta;
     if (!file) throw new BadRequestException('Adjunta un archivo PDF en el campo "file".');
     const project: any = await this.forManage(id, user);
 
@@ -97,10 +98,10 @@ export class ProjectFilesService {
     try {
       const doc = await this.prisma.projectDocument.create({
         data: {
-          projectId: project.id, kind: kind ?? 'otro', originalName,
+          projectId: project.id, kind: kind ?? 'otro', title: title ?? null, description: description ?? null, originalName,
           storedName, driveFileId, size: buf.length, sha256, uploadedById: user.id,
         },
-        select: { id: true, kind: true, originalName: true, size: true, sha256: true, createdAt: true },
+        select: { id: true, kind: true, title: true, description: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
       });
       return doc;
     } catch (e) {
