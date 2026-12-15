@@ -386,6 +386,7 @@ export type ProjectWhereInput = {
   projectSkills?: Prisma.ProjectSkillsListRelationFilter
   documents?: Prisma.ProjectDocumentListRelationFilter
   links?: Prisma.ProjectLinkListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -425,6 +426,7 @@ export type ProjectOrderByWithRelationInput = {
   projectSkills?: Prisma.projectSkillsOrderByRelationAggregateInput
   documents?: Prisma.ProjectDocumentOrderByRelationAggregateInput
   links?: Prisma.ProjectLinkOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -467,6 +469,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   projectSkills?: Prisma.ProjectSkillsListRelationFilter
   documents?: Prisma.ProjectDocumentListRelationFilter
   links?: Prisma.ProjectLinkListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -568,6 +571,7 @@ export type ProjectCreateInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -603,6 +607,7 @@ export type ProjectUncheckedCreateInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -638,6 +643,7 @@ export type ProjectUpdateInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -673,6 +679,7 @@ export type ProjectUncheckedUpdateInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -1158,6 +1165,22 @@ export type ProjectUpdateOneRequiredWithoutLinksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutLinksInput, Prisma.ProjectUpdateWithoutLinksInput>, Prisma.ProjectUncheckedUpdateWithoutLinksInput>
 }
 
+export type ProjectCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutNotificationsInput, Prisma.ProjectUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutNotificationsInput, Prisma.ProjectUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.ProjectUpsertWithoutNotificationsInput
+  disconnect?: Prisma.ProjectWhereInput | boolean
+  delete?: Prisma.ProjectWhereInput | boolean
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutNotificationsInput, Prisma.ProjectUpdateWithoutNotificationsInput>, Prisma.ProjectUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type ProjectCreateWithoutReviewedByInput = {
   id?: string
   name: string
@@ -1190,6 +1213,7 @@ export type ProjectCreateWithoutReviewedByInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutReviewedByInput = {
@@ -1224,6 +1248,7 @@ export type ProjectUncheckedCreateWithoutReviewedByInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutReviewedByInput = {
@@ -1268,6 +1293,7 @@ export type ProjectCreateWithoutUserInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUserInput = {
@@ -1302,6 +1328,7 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUserInput = {
@@ -1410,6 +1437,7 @@ export type ProjectCreateWithoutCareerInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCareerInput = {
@@ -1444,6 +1472,7 @@ export type ProjectUncheckedCreateWithoutCareerInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCareerInput = {
@@ -1504,6 +1533,7 @@ export type ProjectCreateWithoutBranchesInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutBranchesInput = {
@@ -1538,6 +1568,7 @@ export type ProjectUncheckedCreateWithoutBranchesInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutBranchesInput = {
@@ -1577,6 +1608,7 @@ export type ProjectCreateWithoutParentInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutParentInput = {
@@ -1611,6 +1643,7 @@ export type ProjectUncheckedCreateWithoutParentInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutParentInput = {
@@ -1666,6 +1699,7 @@ export type ProjectUpdateWithoutBranchesInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutBranchesInput = {
@@ -1700,6 +1734,7 @@ export type ProjectUncheckedUpdateWithoutBranchesInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUpsertWithWhereUniqueWithoutParentInput = {
@@ -1750,6 +1785,7 @@ export type ProjectCreateWithoutUserProjectsInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUserProjectsInput = {
@@ -1784,6 +1820,7 @@ export type ProjectUncheckedCreateWithoutUserProjectsInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUserProjectsInput = {
@@ -1834,6 +1871,7 @@ export type ProjectUpdateWithoutUserProjectsInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUserProjectsInput = {
@@ -1868,6 +1906,7 @@ export type ProjectUncheckedUpdateWithoutUserProjectsInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutProjectSkillsInput = {
@@ -1902,6 +1941,7 @@ export type ProjectCreateWithoutProjectSkillsInput = {
   students?: Prisma.ProjectStudentCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutProjectSkillsInput = {
@@ -1936,6 +1976,7 @@ export type ProjectUncheckedCreateWithoutProjectSkillsInput = {
   students?: Prisma.ProjectStudentUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutProjectSkillsInput = {
@@ -1986,6 +2027,7 @@ export type ProjectUpdateWithoutProjectSkillsInput = {
   students?: Prisma.ProjectStudentUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutProjectSkillsInput = {
@@ -2020,6 +2062,7 @@ export type ProjectUncheckedUpdateWithoutProjectSkillsInput = {
   students?: Prisma.ProjectStudentUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutStudentsInput = {
@@ -2054,6 +2097,7 @@ export type ProjectCreateWithoutStudentsInput = {
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutStudentsInput = {
@@ -2088,6 +2132,7 @@ export type ProjectUncheckedCreateWithoutStudentsInput = {
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutStudentsInput = {
@@ -2138,6 +2183,7 @@ export type ProjectUpdateWithoutStudentsInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutStudentsInput = {
@@ -2172,6 +2218,7 @@ export type ProjectUncheckedUpdateWithoutStudentsInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutDocumentsInput = {
@@ -2206,6 +2253,7 @@ export type ProjectCreateWithoutDocumentsInput = {
   students?: Prisma.ProjectStudentCreateNestedManyWithoutProjectInput
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutDocumentsInput = {
@@ -2240,6 +2288,7 @@ export type ProjectUncheckedCreateWithoutDocumentsInput = {
   students?: Prisma.ProjectStudentUncheckedCreateNestedManyWithoutProjectInput
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutDocumentsInput = {
@@ -2290,6 +2339,7 @@ export type ProjectUpdateWithoutDocumentsInput = {
   students?: Prisma.ProjectStudentUpdateManyWithoutProjectNestedInput
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutDocumentsInput = {
@@ -2324,6 +2374,7 @@ export type ProjectUncheckedUpdateWithoutDocumentsInput = {
   students?: Prisma.ProjectStudentUncheckedUpdateManyWithoutProjectNestedInput
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutLinksInput = {
@@ -2358,6 +2409,7 @@ export type ProjectCreateWithoutLinksInput = {
   students?: Prisma.ProjectStudentCreateNestedManyWithoutProjectInput
   projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutLinksInput = {
@@ -2392,6 +2444,7 @@ export type ProjectUncheckedCreateWithoutLinksInput = {
   students?: Prisma.ProjectStudentUncheckedCreateNestedManyWithoutProjectInput
   projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
   documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutLinksInput = {
@@ -2442,6 +2495,7 @@ export type ProjectUpdateWithoutLinksInput = {
   students?: Prisma.ProjectStudentUpdateManyWithoutProjectNestedInput
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutLinksInput = {
@@ -2476,6 +2530,163 @@ export type ProjectUncheckedUpdateWithoutLinksInput = {
   students?: Prisma.ProjectStudentUncheckedUpdateManyWithoutProjectNestedInput
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  description: string
+  status?: string
+  modality?: string
+  problems?: string | null
+  summary?: string | null
+  objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
+  cycle?: string | null
+  academic_period?: string | null
+  deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  level?: number | null
+  reviewStatus?: string
+  reviewNote?: string | null
+  reviewedAt?: Date | string | null
+  rootId?: string | null
+  branchNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutCreatedProjectsInput
+  career: Prisma.CareerCreateNestedOneWithoutProjectsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedProjectsInput
+  parent?: Prisma.ProjectCreateNestedOneWithoutBranchesInput
+  branches?: Prisma.ProjectCreateNestedManyWithoutParentInput
+  userProjects?: Prisma.UserProjectCreateNestedManyWithoutProjectInput
+  students?: Prisma.ProjectStudentCreateNestedManyWithoutProjectInput
+  projectSkills?: Prisma.projectSkillsCreateNestedManyWithoutProjectInput
+  documents?: Prisma.ProjectDocumentCreateNestedManyWithoutProjectInput
+  links?: Prisma.ProjectLinkCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  description: string
+  status?: string
+  modality?: string
+  problems?: string | null
+  summary?: string | null
+  objectives?: Prisma.ProjectCreateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectCreatepreviousObjectivesInput | string[]
+  cycle?: string | null
+  academic_period?: string | null
+  deliverables?: Prisma.ProjectCreatedeliverablesInput | string[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  createdBy?: string | null
+  careerId: string
+  level?: number | null
+  reviewStatus?: string
+  reviewNote?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  parentId?: string | null
+  rootId?: string | null
+  branchNumber?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.ProjectUncheckedCreateNestedManyWithoutParentInput
+  userProjects?: Prisma.UserProjectUncheckedCreateNestedManyWithoutProjectInput
+  students?: Prisma.ProjectStudentUncheckedCreateNestedManyWithoutProjectInput
+  projectSkills?: Prisma.projectSkillsUncheckedCreateNestedManyWithoutProjectInput
+  documents?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutProjectInput
+  links?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutNotificationsInput, Prisma.ProjectUncheckedCreateWithoutNotificationsInput>
+}
+
+export type ProjectUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutNotificationsInput, Prisma.ProjectUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutNotificationsInput, Prisma.ProjectUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutNotificationsInput, Prisma.ProjectUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type ProjectUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  modality?: Prisma.StringFieldUpdateOperationsInput | string
+  problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
+  cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rootId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutCreatedProjectsNestedInput
+  career?: Prisma.CareerUpdateOneRequiredWithoutProjectsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedProjectsNestedInput
+  parent?: Prisma.ProjectUpdateOneWithoutBranchesNestedInput
+  branches?: Prisma.ProjectUpdateManyWithoutParentNestedInput
+  userProjects?: Prisma.UserProjectUpdateManyWithoutProjectNestedInput
+  students?: Prisma.ProjectStudentUpdateManyWithoutProjectNestedInput
+  projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
+  documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
+  links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  modality?: Prisma.StringFieldUpdateOperationsInput | string
+  problems?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objectives?: Prisma.ProjectUpdateobjectivesInput | string[]
+  previousObjectives?: Prisma.ProjectUpdatepreviousObjectivesInput | string[]
+  cycle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academic_period?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliverables?: Prisma.ProjectUpdatedeliverablesInput | string[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  careerId?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rootId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.ProjectUncheckedUpdateManyWithoutParentNestedInput
+  userProjects?: Prisma.UserProjectUncheckedUpdateManyWithoutProjectNestedInput
+  students?: Prisma.ProjectStudentUncheckedUpdateManyWithoutProjectNestedInput
+  projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
+  documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
+  links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyReviewedByInput = {
@@ -2566,6 +2777,7 @@ export type ProjectUpdateWithoutReviewedByInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutReviewedByInput = {
@@ -2600,6 +2812,7 @@ export type ProjectUncheckedUpdateWithoutReviewedByInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutReviewedByInput = {
@@ -2662,6 +2875,7 @@ export type ProjectUpdateWithoutUserInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUserInput = {
@@ -2696,6 +2910,7 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutUserInput = {
@@ -2786,6 +3001,7 @@ export type ProjectUpdateWithoutCareerInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCareerInput = {
@@ -2820,6 +3036,7 @@ export type ProjectUncheckedUpdateWithoutCareerInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutCareerInput = {
@@ -2910,6 +3127,7 @@ export type ProjectUpdateWithoutParentInput = {
   projectSkills?: Prisma.projectSkillsUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutParentInput = {
@@ -2944,6 +3162,7 @@ export type ProjectUncheckedUpdateWithoutParentInput = {
   projectSkills?: Prisma.projectSkillsUncheckedUpdateManyWithoutProjectNestedInput
   documents?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput
   links?: Prisma.ProjectLinkUncheckedUpdateManyWithoutProjectNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutParentInput = {
@@ -2986,6 +3205,7 @@ export type ProjectCountOutputType = {
   projectSkills: number
   documents: number
   links: number
+  notifications: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2995,6 +3215,7 @@ export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   projectSkills?: boolean | ProjectCountOutputTypeCountProjectSkillsArgs
   documents?: boolean | ProjectCountOutputTypeCountDocumentsArgs
   links?: boolean | ProjectCountOutputTypeCountLinksArgs
+  notifications?: boolean | ProjectCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -3049,6 +3270,13 @@ export type ProjectCountOutputTypeCountLinksArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.ProjectLinkWhereInput
 }
 
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3087,6 +3315,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   projectSkills?: boolean | Prisma.Project$projectSkillsArgs<ExtArgs>
   documents?: boolean | Prisma.Project$documentsArgs<ExtArgs>
   links?: boolean | Prisma.Project$linksArgs<ExtArgs>
+  notifications?: boolean | Prisma.Project$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -3197,6 +3426,7 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   projectSkills?: boolean | Prisma.Project$projectSkillsArgs<ExtArgs>
   documents?: boolean | Prisma.Project$documentsArgs<ExtArgs>
   links?: boolean | Prisma.Project$linksArgs<ExtArgs>
+  notifications?: boolean | Prisma.Project$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3225,6 +3455,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     projectSkills: Prisma.$projectSkillsPayload<ExtArgs>[]
     documents: Prisma.$ProjectDocumentPayload<ExtArgs>[]
     links: Prisma.$ProjectLinkPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3657,6 +3888,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   projectSkills<T extends Prisma.Project$projectSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$projectSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projectSkillsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Project$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   links<T extends Prisma.Project$linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Project$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4306,6 +4538,30 @@ export type Project$linksArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ProjectLinkScalarFieldEnum | Prisma.ProjectLinkScalarFieldEnum[]
+}
+
+/**
+ * Project.notifications
+ */
+export type Project$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

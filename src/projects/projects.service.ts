@@ -21,11 +21,12 @@ import { BulkProjectRowDto } from './dto/bulk-projects.dto';
 import { MAX_STUDENTS } from './dto/create-project.dto';
 import { SetStatusDto } from './dto/set-status.dto';
 import { keywords, similarityScore } from './similarity';
+import { NewNotification, NotificationsService } from 'src/notifications/notifications.service';
 
 /** Parecido mínimo (0 a 1) para avisar de un proyecto similar. */
 const SIMILAR_MIN_SCORE = 0.25;
 
-type AuthUser = { id: string; careerId: string; level?: number | null; role?: { name?: string } };
+type AuthUser = { id: string; name?: string; careerId: string; level?: number | null; role?: { name?: string } };
 
 const LIST_INCLUDE = {
   user: { omit: USER_OMIT },
@@ -42,8 +43,29 @@ const LIST_INCLUDE = {
 
 @Injectable()
 export class ProjectsService extends BaseService<any, CreateProjectDto, UpdateProjectDto> {
-  constructor(private readonly prismaService: PrismaService, private readonly drive: DriveService) {
+  constructor(
+    private readonly prismaService: PrismaService,
+    private readonly drive: DriveService,
+    private readonly notifications: NotificationsService,
+  ) {
     super(prismaService, { name: 'project' });
+  }
+
+  // ---------------------------------------------------------------- notificaciones (BE-05)
+
+  /** Avisa al autor del proyecto y al docente de su carrera y nivel (sin repetir y nunca a quien actúa). */
+  private async notifyOwners(
+    project: { createdBy: string | null; careerId: string; level: number | null },
+    user: AuthUser,
+    n: Omit<NewNotification, 'userId'>,
+  ) {
+    const teacher = await this.notifications.cohortTeacher(project.careerId, project.level);
+    const ids = Array.from(new Set([project.createdBy, teacher].filter((x): x is string => !!x)));
+    await this.notifications.notify(ids.map((userId) => ({ ...n, userId })), user.id);
+  }
+
+  private cohortLabel(career: string | undefined, level: number | null | undefined) {
+    return [career, level ? `nivel ${level}` : null].filter(Boolean).join(', ');
   }
 
   // ---------------------------------------------------------------- visibilidad
@@ -365,7 +387,7 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
     const ids = await this.assertStudents(studentIds, modality, careerId, level);
     const academic_period = await this.resolvePeriod(user, createProjectDto.academic_period);
 
-    return this.prismaService.project.create({
+    const created = await this.prismaService.project.create({
       data: {
         ...rest,
         academic_period,
@@ -379,6 +401,18 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
       } as any,
       include: LIST_INCLUDE,
     });
+    // Al docente de esa carrera y nivel, si lo registró otra persona (p. ej. el ADMIN)
+    const teacher = await this.notifications.cohortTeacher(careerId, level);
+    if (teacher) {
+      await this.notifications.notify([{
+        userId: teacher,
+        type: 'project_created',
+        title: `Nuevo proyecto en ${this.cohortLabel((created as any).career?.name, level)}`,
+        body: `${user.name ?? 'Alguien'} registró «${created.name}».`,
+        projectId: created.id,
+      }], user.id);
+    }
+    return created;
   }
 
   /**
@@ -456,7 +490,41 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
         });
       }),
     );
+    await this.notifyBulk(rows, created, user);
     return { created: created.length, projects: created };
+  }
+
+  /** Un aviso por carrera y nivel al docente asignado cuando otra persona carga proyectos. */
+  private async notifyBulk(rows: BulkProjectRowDto[], created: { id: string; name: string }[], user: AuthUser) {
+    const groups = new Map<string, { careerId: string; level: number; projects: { id: string; name: string }[] }>();
+    rows.forEach((r, i) => {
+      const key = `${r.careerId}|${r.level}`;
+      if (!groups.has(key)) groups.set(key, { careerId: r.careerId, level: r.level, projects: [] });
+      groups.get(key)!.projects.push(created[i]);
+    });
+    const careers = await this.prismaService.career.findMany({
+      where: { id: { in: [...new Set(rows.map((r) => r.careerId))] } },
+      select: { id: true, name: true },
+    });
+    const names = new Map(careers.map((c) => [c.id, c.name]));
+    const items: NewNotification[] = [];
+    for (const g of groups.values()) {
+      const teacher = await this.notifications.cohortTeacher(g.careerId, g.level);
+      if (!teacher) continue;
+      const one = g.projects.length === 1;
+      items.push({
+        userId: teacher,
+        type: 'project_created',
+        title: one
+          ? `Nuevo proyecto en ${this.cohortLabel(names.get(g.careerId), g.level)}`
+          : `${g.projects.length} proyectos nuevos en ${this.cohortLabel(names.get(g.careerId), g.level)}`,
+        body: one
+          ? `${user.name ?? 'Alguien'} registró «${g.projects[0].name}».`
+          : `${user.name ?? 'Alguien'} los cargó desde la plantilla.`,
+        projectId: one ? g.projects[0].id : null,
+      });
+    }
+    await this.notifications.notify(items, user.id);
   }
 
   /** Ids de las habilidades por nombre (en minúsculas); crea las que no existen. */
@@ -560,7 +628,14 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
     const project = await this.prismaService.project.findUnique({ where: { id } });
     if (!project) throw new NotFoundException(`Proyecto con ID ${id} no encontrado`);
     await this.assertCanModify(project, user, 'eliminar');
-    return this.remove(id);
+    const result = await this.remove(id);
+    await this.notifyOwners(project, user, {
+      type: 'project_deleted',
+      title: `Se eliminó «${project.name}»`,
+      body: `${user.name ?? 'Alguien'} eliminó el proyecto.`,
+      projectId: null,
+    });
+    return result;
   }
 
   async remove(id: string) {
@@ -589,7 +664,16 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
 
     await this.assertCanModify(project, user, 'cambiar el estado de');
 
-    return this.prismaService.project.update({ where: { id }, data: { status: dto.status }, include: LIST_INCLUDE });
+    const updated = await this.prismaService.project.update({ where: { id }, data: { status: dto.status }, include: LIST_INCLUDE });
+    if (project.status !== dto.status) {
+      await this.notifyOwners(project, user, {
+        type: 'project_status',
+        title: `«${project.name}» ahora está ${dto.status}`,
+        body: `${user.name ?? 'Alguien'} cambió el estado.`,
+        projectId: id,
+      });
+    }
+    return updated;
   }
 
   // ---------------------------------------------------------------- continuidad (ramas)
@@ -621,7 +705,7 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
     const rootId = src.rootId ?? src.id;
     const inChain = await this.prismaService.project.count({ where: { OR: [{ id: rootId }, { rootId }] } });
 
-    return this.prismaService.project.create({
+    const created = await this.prismaService.project.create({
       data: {
         name: dto.name?.trim() || `${src.name} (continuación)`,
         description: dto.description?.trim() || src.description,
@@ -646,5 +730,13 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
       } as any,
       include: LIST_INCLUDE,
     });
+    // Al autor del original y al docente de la carrera y nivel de la continuación
+    await this.notifyOwners({ createdBy: src.createdBy, careerId: src.careerId, level }, user, {
+      type: 'project_branched',
+      title: `Continuaron «${src.name}»`,
+      body: `${user.name ?? 'Alguien'} registró la continuación «${created.name}».`,
+      projectId: created.id,
+    });
+    return created;
   }
 }

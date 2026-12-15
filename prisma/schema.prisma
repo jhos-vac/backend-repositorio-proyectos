@@ -50,6 +50,7 @@ model User {
   createdProjects     Project[]           @relation("UserCreatedProjects")
 
   createdSkills Skills[] @relation("UserCreatedSkills")
+  notifications Notification[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -151,6 +152,7 @@ model Project {
   projectSkills projectSkills[]
   documents     ProjectDocument[]
   links         ProjectLink[]
+  notifications Notification[]
 }
 
 model UserProject {
@@ -298,4 +300,22 @@ model ProjectLink {
 
   @@unique([projectId, url])
   @@index([projectId])
+}
+
+/// BE-05: avisos para docentes y ADMIN (los estudiantes no tienen cuenta).
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // assignment | project_created | project_branched | project_status | project_deleted
+  type      String
+  title     String
+  body      String?
+  projectId String?
+  project   Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+  @@index([userId, createdAt])
 }
