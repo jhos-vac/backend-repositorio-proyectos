@@ -14,7 +14,6 @@ import { CreateUserDto } from "src/users/dto/create-user.dto";
 import { PrismaService } from "src/prisma/prisma.service";
 import { LoginDto } from "./dto/loginDto";
 import { DEFAULT_PASSWORD } from "src/common/password";
-import { RefreshDto } from "./dto/refreshDto";
 import { JwtPayload, TokenType } from "./interfaces/jwt-payload.interface";
 import { ACCESS_TTL, REFRESH_TTL, loadJwtSecrets } from "./jwt.config";
 import { USER_OMIT } from "src/common/sanitize";
@@ -107,11 +106,13 @@ export class AuthService {
     };
   }
 
-  async refreshToken(refreshDto: RefreshDto) {
+  /** BE-02: el token llega desde la cookie httpOnly (ver refresh-cookie.ts). */
+  async refreshToken(token: string | undefined) {
     const invalid = new UnauthorizedException("Sesión expirada");
+    if (!token) throw invalid;
     let payload: JwtPayload;
     try {
-      payload = this.jwtService.verify<JwtPayload>(refreshDto.refreshToken, {
+      payload = this.jwtService.verify<JwtPayload>(token, {
         secret: loadJwtSecrets(this.configService).refresh,
         algorithms: ["HS256"],
       });

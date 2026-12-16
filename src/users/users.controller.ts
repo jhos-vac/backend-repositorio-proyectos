@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Res,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -29,6 +30,8 @@ import { AllowPendingPassword, Auth, GetUser } from 'src/auth/decorators';
 import { ValidRoles } from 'src/auth/enums/valid-roles.enum';
 import { UserModel as User } from 'src/prisma/generated/models/User';
 import { assertSelfOrAdmin } from 'src/common/access';
+import { moveRefreshToCookie } from 'src/auth/refresh-cookie';
+import type { Response } from 'express';
 
 // Solo imágenes; la extensión sale del mimetype validado, nunca del nombre original.
 const IMAGE_TYPES: Record<string, string> = {
@@ -138,13 +141,16 @@ export class UsersController {
   @Auth()
   @AllowPendingPassword()
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
-  changePassword(
+  async changePassword(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() body: ChangePasswordDto,
     @GetUser() user: User,
+    @Res({ passthrough: true }) res: Response,
   ) {
     if (user.id !== id) throw new ForbiddenException('Solo puedes cambiar tu propia contraseña.');
-    return this.usersService.changePassword(id, body.oldPassword, body.newPassword);
+    // BE-02: las sesiones anteriores quedan revocadas; el nuevo refresh token va en la cookie
+    const data = await this.usersService.changePassword(id, body.oldPassword, body.newPassword);
+    return data ? moveRefreshToCookie(res, data) : data;
   }
 
   @Delete(':id')
