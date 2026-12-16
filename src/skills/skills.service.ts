@@ -13,6 +13,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { UserModel as User } from 'src/prisma/generated/models/User'; 
 import { Prisma } from 'src/prisma/generated/client';
 import { isAdmin as isAdminUser } from 'src/common/access';
+import { PaginationDto } from 'src/Libs/common';
 
 @Injectable()
 export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, UpdateSkillDto> {
@@ -40,6 +41,22 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
       // Si es otro error, lanzamos error interno
       throw new InternalServerErrorException('Error al crear la habilidad');
     }
+  }
+
+  /** Lista de tecnologías con cuántos proyectos usan cada una (pantalla de tecnologías). */
+  async findAll(paginationDto?: PaginationDto) {
+    return this.findManyPaginated(
+      { include: { _count: { select: { projectSkills: true } } } },
+      paginationDto,
+    );
+  }
+
+  /** Búsqueda por nombre (`?search=`), sin distinguir mayúsculas. */
+  protected async buildSearchWhere(baseWhere: any, searchTerm: string) {
+    const term = searchTerm.trim();
+    if (!term) return baseWhere;
+    const byName = { name: { contains: term, mode: 'insensitive' as const } };
+    return baseWhere ? { AND: [baseWhere, byName] } : byName;
   }
 
   async updateWithPermission(id: string, updateSkillDto: UpdateSkillDto, user: User) {

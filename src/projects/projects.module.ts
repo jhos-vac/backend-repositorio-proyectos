@@ -13,6 +13,7 @@ import { NotificationsModule } from 'src/notifications/notifications.module';
 @Module({
   controllers: [ProjectsController, ProjectFilesController, PublicProjectsController],
   providers: [ProjectsService, ProjectFilesService, ClamavService, DriveService],
-  imports: [AuthModule, PrismaModule, NotificationsModule]
+  imports: [AuthModule, PrismaModule, NotificationsModule],
+  exports: [ProjectsService],
 })
 export class ProjectsModule {}

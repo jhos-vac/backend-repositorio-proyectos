@@ -85,7 +85,7 @@ export class ProjectsService extends BaseService<any, CreateProjectDto, UpdatePr
    * usuario autenticado ve todos los proyectos. Se mantiene como punto único por
    * si cambia la regla.
    */
-  private async visibleWhere(_user: AuthUser): Promise<any> {
+  async visibleWhere(_user: AuthUser): Promise<any> {
     return {};
   }
 
