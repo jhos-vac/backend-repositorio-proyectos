@@ -12,6 +12,7 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 @Module({
   controllers: [ProjectsController, ProjectFilesController, PublicProjectsController],
   providers: [ProjectsService, ProjectFilesService, ClamavService, DriveService],
-  imports: [AuthModule, PrismaModule]
+  imports: [AuthModule, PrismaModule],
+  exports: [ProjectsService],
 })
 export class ProjectsModule {}
