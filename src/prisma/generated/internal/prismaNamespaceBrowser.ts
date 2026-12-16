@@ -65,7 +65,8 @@ export const ModelName = {
   ProjectStudent: 'ProjectStudent',
   TeacherAssignment: 'TeacherAssignment',
   ProjectDocument: 'ProjectDocument',
-  ProjectLink: 'ProjectLink'
+  ProjectLink: 'ProjectLink',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -302,6 +303,20 @@ export const ProjectLinkScalarFieldEnum = {
 } as const
 
 export type ProjectLinkScalarFieldEnum = (typeof ProjectLinkScalarFieldEnum)[keyof typeof ProjectLinkScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  projectId: 'projectId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

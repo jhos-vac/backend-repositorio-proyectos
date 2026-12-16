@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { activePeriodId } from 'src/common/active-period';
 import { SetAssignmentDto } from './dto/set-assignment.dto';
+import { NotificationsService } from 'src/notifications/notifications.service';
 
 const INCLUDE = {
   career: true,
@@ -11,7 +12,10 @@ const INCLUDE = {
 /** Docente encargado por carrera + nivel, en cada período (por defecto, el activo). */
 @Injectable()
 export class AssignmentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   private async periodOr(periodId?: string) {
     if (periodId) {
@@ -52,8 +56,25 @@ export class AssignmentsService {
     const career = await this.prisma.career.findUnique({ where: { id: dto.careerId } });
     if (!career) throw new BadRequestException('La carrera indicada no existe.');
 
+    const where = { periodId_careerId_level: { periodId, careerId: dto.careerId, level: dto.level } };
+    const previous = await this.prisma.teacherAssignment.findUnique({ where, select: { teacherId: true } });
+    const period = await this.prisma.period.findUnique({ where: { id: periodId }, select: { name: true } });
+    const label = `${career.name}, nivel ${dto.level}${period ? ` (${period.name})` : ''}`;
+    // BE-05: avisa al docente que deja la carrera y nivel
+    const notifyRemoved = async () => {
+      if (previous && previous.teacherId !== dto.teacherId) {
+        await this.notifications.notify([{
+          userId: previous.teacherId,
+          type: 'assignment',
+          title: `Ya no estás a cargo de ${label}`,
+          body: 'El administrador cambió la asignación.',
+        }]);
+      }
+    };
+
     if (!dto.teacherId) {
       await this.prisma.teacherAssignment.deleteMany({ where: { periodId, careerId: dto.careerId, level: dto.level } });
+      await notifyRemoved();
       return { careerId: dto.careerId, level: dto.level, teacher: null };
     }
 
@@ -62,11 +83,21 @@ export class AssignmentsService {
       throw new BadRequestException('El usuario indicado no es un docente.');
     }
     if (!teacher.active) throw new BadRequestException('El docente está inactivo: actívalo antes de asignarlo.');
-    return this.prisma.teacherAssignment.upsert({
-      where: { periodId_careerId_level: { periodId, careerId: dto.careerId, level: dto.level } },
+    const saved = await this.prisma.teacherAssignment.upsert({
+      where,
       create: { periodId, careerId: dto.careerId, level: dto.level, teacherId: dto.teacherId },
       update: { teacherId: dto.teacherId },
       include: INCLUDE,
     });
+    if (previous?.teacherId !== dto.teacherId) {
+      await notifyRemoved();
+      await this.notifications.notify([{
+        userId: dto.teacherId,
+        type: 'assignment',
+        title: `Te asignaron ${label}`,
+        body: 'Puedes registrar y gestionar los proyectos de esta carrera y nivel.',
+      }]);
+    }
+    return saved;
   }
 }

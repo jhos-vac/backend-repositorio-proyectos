@@ -8,11 +8,12 @@ import { ClamavService } from './files/clamav.service';
 import { DriveService } from './files/drive.service';
 import { PublicProjectsController } from './public-projects.controller';
 import { PrismaModule } from 'src/prisma/prisma.module';
+import { NotificationsModule } from 'src/notifications/notifications.module';
 
 @Module({
   controllers: [ProjectsController, ProjectFilesController, PublicProjectsController],
   providers: [ProjectsService, ProjectFilesService, ClamavService, DriveService],
-  imports: [AuthModule, PrismaModule],
+  imports: [AuthModule, PrismaModule, NotificationsModule],
   exports: [ProjectsService],
 })
 export class ProjectsModule {}

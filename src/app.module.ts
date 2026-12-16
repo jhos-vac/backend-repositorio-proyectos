@@ -22,6 +22,7 @@ import { PrismaExceptionFilter } from './common/prisma-exception.filter';
 import { SanitizeInterceptor } from './common/sanitize.interceptor';
 import { AssignmentsModule } from './assignments/assignments.module';
 import { StudentsModule } from './students/students.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { SearchModule } from './search/search.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -55,6 +56,7 @@ import { AppService } from './app.service';
     PorjectsSkillsModule, 
     AssignmentsModule,
     StudentsModule,
+    NotificationsModule,
     SearchModule,
   ],
   controllers: [AppController],
