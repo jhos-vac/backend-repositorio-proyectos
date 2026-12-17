@@ -272,7 +272,7 @@ model ProjectDocument {
   title        String?  // título del documento agregado (si falta, se muestra el nombre del archivo)
   description  String?
   originalName String
-  storedName   String?  @unique // nombre aleatorio en disco (null si está en Drive)
+  storedName   String?  @unique // nombre aleatorio en disco (null si solo está en Drive; BE-15 lo conserva hasta borrar la copia)
   driveFileId  String?  @unique // BE-10: id del archivo en Google Drive
   size         Int
   sha256       String
