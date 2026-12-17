@@ -124,8 +124,16 @@ export class ProjectFilesService {
     const where = doc.driveFileId ? `Drive ${doc.driveFileId}` : `disco ${doc.storedName}`;
     let buf: Buffer;
     try {
-      if (doc.driveFileId) buf = await this.drive.download(doc.driveFileId);
-      else if (doc.storedName) buf = await fs.readFile(docPath(doc.storedName));
+      if (doc.driveFileId) {
+        try {
+          buf = await this.drive.download(doc.driveFileId);
+        } catch (e) {
+          // BE-15: durante la migración el PDF sigue también en disco; si Drive falla, se usa esa copia
+          if (!doc.storedName) throw e;
+          this.log.warn(`Drive no respondió para ${doc.driveFileId}; se usa la copia en disco`);
+          buf = await fs.readFile(docPath(doc.storedName));
+        }
+      } else if (doc.storedName) buf = await fs.readFile(docPath(doc.storedName));
       else throw new Error('sin ubicación');
     } catch (e: any) {
       this.log.error(`Archivo no disponible (${where}): ${e?.message ?? e}`);
