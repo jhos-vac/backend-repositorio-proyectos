@@ -252,6 +252,7 @@ export type PeriodWhereInput = {
   endYear?: Prisma.IntNullableFilter<"Period"> | number | null
   active?: Prisma.BoolFilter<"Period"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Period"> | Date | string
+  assignments?: Prisma.TeacherAssignmentListRelationFilter
 }
 
 export type PeriodOrderByWithRelationInput = {
@@ -263,6 +264,7 @@ export type PeriodOrderByWithRelationInput = {
   endYear?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  assignments?: Prisma.TeacherAssignmentOrderByRelationAggregateInput
 }
 
 export type PeriodWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +279,7 @@ export type PeriodWhereUniqueInput = Prisma.AtLeast<{
   endYear?: Prisma.IntNullableFilter<"Period"> | number | null
   active?: Prisma.BoolFilter<"Period"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Period"> | Date | string
+  assignments?: Prisma.TeacherAssignmentListRelationFilter
 }, "id" | "name">
 
 export type PeriodOrderByWithAggregationInput = {
@@ -318,6 +321,7 @@ export type PeriodCreateInput = {
   endYear?: number | null
   active?: boolean
   createdAt?: Date | string
+  assignments?: Prisma.TeacherAssignmentCreateNestedManyWithoutPeriodInput
 }
 
 export type PeriodUncheckedCreateInput = {
@@ -329,6 +333,7 @@ export type PeriodUncheckedCreateInput = {
   endYear?: number | null
   active?: boolean
   createdAt?: Date | string
+  assignments?: Prisma.TeacherAssignmentUncheckedCreateNestedManyWithoutPeriodInput
 }
 
 export type PeriodUpdateInput = {
@@ -340,6 +345,7 @@ export type PeriodUpdateInput = {
   endYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.TeacherAssignmentUpdateManyWithoutPeriodNestedInput
 }
 
 export type PeriodUncheckedUpdateInput = {
@@ -351,6 +357,7 @@ export type PeriodUncheckedUpdateInput = {
   endYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.TeacherAssignmentUncheckedUpdateManyWithoutPeriodNestedInput
 }
 
 export type PeriodCreateManyInput = {
@@ -433,6 +440,114 @@ export type PeriodSumOrderByAggregateInput = {
   endYear?: Prisma.SortOrder
 }
 
+export type PeriodScalarRelationFilter = {
+  is?: Prisma.PeriodWhereInput
+  isNot?: Prisma.PeriodWhereInput
+}
+
+export type PeriodCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.PeriodCreateWithoutAssignmentsInput, Prisma.PeriodUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.PeriodCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.PeriodWhereUniqueInput
+}
+
+export type PeriodUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PeriodCreateWithoutAssignmentsInput, Prisma.PeriodUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.PeriodCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.PeriodUpsertWithoutAssignmentsInput
+  connect?: Prisma.PeriodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PeriodUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.PeriodUpdateWithoutAssignmentsInput>, Prisma.PeriodUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type PeriodCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  startMonth?: number | null
+  startYear?: number | null
+  endMonth?: number | null
+  endYear?: number | null
+  active?: boolean
+  createdAt?: Date | string
+}
+
+export type PeriodUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  startMonth?: number | null
+  startYear?: number | null
+  endMonth?: number | null
+  endYear?: number | null
+  active?: boolean
+  createdAt?: Date | string
+}
+
+export type PeriodCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.PeriodWhereUniqueInput
+  create: Prisma.XOR<Prisma.PeriodCreateWithoutAssignmentsInput, Prisma.PeriodUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type PeriodUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.PeriodUpdateWithoutAssignmentsInput, Prisma.PeriodUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.PeriodCreateWithoutAssignmentsInput, Prisma.PeriodUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.PeriodWhereInput
+}
+
+export type PeriodUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.PeriodWhereInput
+  data: Prisma.XOR<Prisma.PeriodUpdateWithoutAssignmentsInput, Prisma.PeriodUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type PeriodUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PeriodUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endMonth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type PeriodCountOutputType
+ */
+
+export type PeriodCountOutputType = {
+  assignments: number
+}
+
+export type PeriodCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | PeriodCountOutputTypeCountAssignmentsArgs
+}
+
+/**
+ * PeriodCountOutputType without action
+ */
+export type PeriodCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PeriodCountOutputType
+   */
+  select?: Prisma.PeriodCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PeriodCountOutputType without action
+ */
+export type PeriodCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherAssignmentWhereInput
+}
 
 
 export type PeriodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -444,6 +559,8 @@ export type PeriodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   endYear?: boolean
   active?: boolean
   createdAt?: boolean
+  assignments?: boolean | Prisma.Period$assignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.PeriodCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["period"]>
 
 export type PeriodSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -480,10 +597,18 @@ export type PeriodSelectScalar = {
 }
 
 export type PeriodOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "startMonth" | "startYear" | "endMonth" | "endYear" | "active" | "createdAt", ExtArgs["result"]["period"]>
+export type PeriodInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | Prisma.Period$assignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.PeriodCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type PeriodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PeriodIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PeriodPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Period"
-  objects: {}
+  objects: {
+    assignments: Prisma.$TeacherAssignmentPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -890,6 +1015,7 @@ readonly fields: PeriodFieldRefs;
  */
 export interface Prisma__PeriodClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  assignments<T extends Prisma.Period$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Period$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -944,6 +1070,10 @@ export type PeriodFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * Filter, which Period to fetch.
    */
   where: Prisma.PeriodWhereUniqueInput
@@ -962,6 +1092,10 @@ export type PeriodFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * Filter, which Period to fetch.
    */
   where: Prisma.PeriodWhereUniqueInput
@@ -979,6 +1113,10 @@ export type PeriodFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Period
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
   /**
    * Filter, which Period to fetch.
    */
@@ -1028,6 +1166,10 @@ export type PeriodFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * Filter, which Period to fetch.
    */
   where?: Prisma.PeriodWhereInput
@@ -1076,6 +1218,10 @@ export type PeriodFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * Filter, which Periods to fetch.
    */
   where?: Prisma.PeriodWhereInput
@@ -1118,6 +1264,10 @@ export type PeriodCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Period
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
   /**
    * The data needed to create a Period.
    */
@@ -1166,6 +1316,10 @@ export type PeriodUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Period
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
   /**
    * The data needed to update a Period.
    */
@@ -1233,6 +1387,10 @@ export type PeriodUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * The filter to search for the Period to update in case it exists.
    */
   where: Prisma.PeriodWhereUniqueInput
@@ -1259,6 +1417,10 @@ export type PeriodDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
+  /**
    * Filter which Period to delete.
    */
   where: Prisma.PeriodWhereUniqueInput
@@ -1279,6 +1441,30 @@ export type PeriodDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Period.assignments
+ */
+export type Period$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherAssignment
+   */
+  select?: Prisma.TeacherAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherAssignment
+   */
+  omit?: Prisma.TeacherAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherAssignmentInclude<ExtArgs> | null
+  where?: Prisma.TeacherAssignmentWhereInput
+  orderBy?: Prisma.TeacherAssignmentOrderByWithRelationInput | Prisma.TeacherAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherAssignmentScalarFieldEnum | Prisma.TeacherAssignmentScalarFieldEnum[]
+}
+
+/**
  * Period without action
  */
 export type PeriodDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1290,4 +1476,8 @@ export type PeriodDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Period
    */
   omit?: Prisma.PeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeriodInclude<ExtArgs> | null
 }

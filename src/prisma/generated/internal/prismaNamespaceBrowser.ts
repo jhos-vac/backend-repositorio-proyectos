@@ -65,7 +65,8 @@ export const ModelName = {
   ProjectStudent: 'ProjectStudent',
   TeacherAssignment: 'TeacherAssignment',
   ProjectDocument: 'ProjectDocument',
-  ProjectLink: 'ProjectLink'
+  ProjectLink: 'ProjectLink',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -97,6 +98,7 @@ export const UserScalarFieldEnum = {
   isVerified: 'isVerified',
   activationToken: 'activationToken',
   needsPasswordChange: 'needsPasswordChange',
+  active: 'active',
   tokenVersion: 'tokenVersion',
   level: 'level',
   createdAt: 'createdAt',
@@ -158,6 +160,7 @@ export const ProjectScalarFieldEnum = {
   problems: 'problems',
   summary: 'summary',
   objectives: 'objectives',
+  previousObjectives: 'previousObjectives',
   cycle: 'cycle',
   academic_period: 'academic_period',
   deliverables: 'deliverables',
@@ -258,6 +261,7 @@ export type ProjectStudentScalarFieldEnum = (typeof ProjectStudentScalarFieldEnu
 
 export const TeacherAssignmentScalarFieldEnum = {
   id: 'id',
+  periodId: 'periodId',
   careerId: 'careerId',
   level: 'level',
   teacherId: 'teacherId',
@@ -272,6 +276,8 @@ export const ProjectDocumentScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
   kind: 'kind',
+  title: 'title',
+  description: 'description',
   originalName: 'originalName',
   storedName: 'storedName',
   driveFileId: 'driveFileId',
@@ -297,6 +303,20 @@ export const ProjectLinkScalarFieldEnum = {
 } as const
 
 export type ProjectLinkScalarFieldEnum = (typeof ProjectLinkScalarFieldEnum)[keyof typeof ProjectLinkScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  projectId: 'projectId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

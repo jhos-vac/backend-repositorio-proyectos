@@ -33,7 +33,7 @@ export class ProjectFilesController {
     @Body() dto: UploadDocumentDto,
     @GetUser() user: User,
   ) {
-    return this.files.upload(id, file, dto.kind, user as any);
+    return this.files.upload(id, file, dto, user as any);
   }
 
   @Get('documents/:docId/download')

@@ -20,7 +20,23 @@ export class PeriodService {
     if (await this.prisma.period.findUnique({ where: { name } })) {
       throw new ConflictException(`El período ${name} ya existe.`);
     }
-    return this.prisma.period.create({ data: { name, ...dto } });
+    return this.prisma.$transaction(async (tx) => {
+      const period = await tx.period.create({ data: { name, ...dto } });
+      // Solo el período anterior (el último que empieza antes que este): sus docentes activos pasan al nuevo
+      const start = dto.startYear * 12 + dto.startMonth;
+      const previous = (await tx.period.findMany({ where: { NOT: { id: period.id } } }))
+        .filter((p) => p.startYear && p.startMonth && p.startYear * 12 + p.startMonth < start)
+        .sort((a, b) => b.startYear! * 12 + b.startMonth! - (a.startYear! * 12 + a.startMonth!))[0];
+      let copied = 0;
+      if (previous) {
+        const rows = await tx.teacherAssignment.findMany({
+          where: { periodId: previous.id, teacher: { active: true } },
+          select: { careerId: true, level: true, teacherId: true },
+        });
+        if (rows.length) ({ count: copied } = await tx.teacherAssignment.createMany({ data: rows.map((r) => ({ ...r, periodId: period.id })) }));
+      }
+      return { ...period, copiedFrom: previous?.name ?? null, copiedAssignments: copied };
+    });
   }
 
   /** Más recientes primero (por año y mes de inicio; los antiguos sin fechas al final). */

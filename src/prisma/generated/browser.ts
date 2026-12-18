@@ -92,3 +92,8 @@ export type ProjectDocument = Prisma.ProjectDocumentModel
  * Enlace externo del proyecto: repositorio (GitHub…), demo, video. `isFinal` marca el registro del producto final.
  */
 export type ProjectLink = Prisma.ProjectLinkModel
+/**
+ * Model Notification
+ * BE-05: avisos para docentes y ADMIN (los estudiantes no tienen cuenta).
+ */
+export type Notification = Prisma.NotificationModel

@@ -26,13 +26,11 @@ jobs:
         run: DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
       - name: Compilar
         run: npm run build
-      # Estos dos no bloquean todavia; cuando esten limpios quita continue-on-error.
+      # BE-16: lint y pruebas bloquean; un PR con errores no pasa el CI.
       - name: Lint
         run: npx eslint "{src,apps,libs,test}/**/*.ts"
-        continue-on-error: true
       - name: Pruebas
         run: npm test --if-present
-        continue-on-error: true
 
   # 2) Despliegue: solo al hacer push a main. Corre en los servidores de GitHub y entra
   #    al VPS por SSH. El entorno "production" guarda los secretos y puede exigir aprobacion.

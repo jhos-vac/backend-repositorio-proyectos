@@ -9,7 +9,9 @@ describe('PermissionsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PermissionsController],
       providers: [PermissionsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<PermissionsController>(PermissionsController);
   });

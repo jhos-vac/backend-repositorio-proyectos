@@ -34,7 +34,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 			omit: { ...USER_OMIT, tokenVersion: false },
 		});
 
-		if (!user || user.tokenVersion !== payload.tv) {
+		if (!user || user.tokenVersion !== payload.tv || !user.active) {
 			throw new UnauthorizedException("Token no válido");
 		}
 

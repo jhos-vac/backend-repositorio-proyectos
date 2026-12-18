@@ -37,4 +37,12 @@ export class BranchProjectDto {
   @ArrayMaxSize(MAX_STUDENTS)
   @IsUUID('all', { each: true })
   studentIds?: string[];
+
+  /** Objetivos nuevos de la continuación; los del proyecto anterior se conservan aparte. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20)
+  @IsString({ each: true })
+  @MaxLength(500, { each: true })
+  objectives?: string[];
 }

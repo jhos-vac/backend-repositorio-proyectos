@@ -1,4 +1,5 @@
-import { Body, Controller, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
+import { Body, Controller, HttpCode, HttpStatus, Param, Post, Req, Res } from "@nestjs/common";
+import type { Request, Response } from "express";
 import { ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { CreateUserDto } from "src/users/dto/create-user.dto";
@@ -7,7 +8,7 @@ import { AuthService } from "./auth.service";
 import { AllowPendingPassword, Auth, GetUser, Public } from "./decorators";
 import { ForgotPasswordDto } from "./dto/forgot-password.dto";
 import { LoginDto } from "./dto/loginDto";
-import { RefreshDto } from "./dto/refreshDto";
+import { clearRefreshCookie, moveRefreshToCookie, readRefreshCookie } from "./refresh-cookie";
 import { ResetPasswordDto } from "./dto/reset-password.dto";
 import { ValidRoles } from "./enums/valid-roles.enum";
 
@@ -23,8 +24,9 @@ export class AuthController {
     @Throttle({ default: { limit: 5, ttl: MINUTE } })
     @HttpCode(HttpStatus.OK)
     @Post("login")
-    login(@Body() loginDto: LoginDto) {
-        return this.authService.login(loginDto);
+    async login(@Body() loginDto: LoginDto, @Res({ passthrough: true }) res: Response) {
+        // BE-02: el refresh token queda en una cookie httpOnly, no en el cuerpo
+        return moveRefreshToCookie(res, await this.authService.login(loginDto));
     }
 
     /** Crea usuarios con cualquier rol: solo ADMIN. No hay registro público (RN-01). */
@@ -34,13 +36,18 @@ export class AuthController {
         return this.authService.registerAdmin(createUserDto);
     }
 
-    /** Renueva tokens con el refresh token (público: no hay access válido). */
+    /** Renueva tokens con el refresh token de la cookie (público: no hay access válido). */
     @Public()
     @Throttle({ default: { limit: 20, ttl: MINUTE } })
     @HttpCode(HttpStatus.OK)
     @Post("refresh-token")
-    refreshToken(@Body() refreshDto: RefreshDto) {
-        return this.authService.refreshToken(refreshDto);
+    async refreshToken(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+        try {
+            return moveRefreshToCookie(res, await this.authService.refreshToken(readRefreshCookie(req)));
+        } catch (err) {
+            clearRefreshCookie(res);
+            throw err;
+        }
     }
 
     /** Cierra todas las sesiones del usuario autenticado. */
@@ -48,7 +55,8 @@ export class AuthController {
     @AllowPendingPassword()
     @HttpCode(HttpStatus.OK)
     @Post("logout")
-    logout(@GetUser() user: User) {
+    async logout(@GetUser() user: User, @Res({ passthrough: true }) res: Response) {
+        clearRefreshCookie(res);
         return this.authService.logout(user.id);
     }
 

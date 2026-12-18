@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Put } from '@nestjs/common';
+import { Body, Controller, Get, ParseUUIDPipe, Put, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Auth, GetUser } from 'src/auth/decorators';
 import { ValidRoles } from 'src/auth/enums/valid-roles.enum';
@@ -14,8 +14,8 @@ export class AssignmentsController {
 
   @Get()
   @Auth(ValidRoles.ADMIN)
-  findAll() {
-    return this.service.findAll();
+  findAll(@Query('periodId', new ParseUUIDPipe({ optional: true })) periodId?: string) {
+    return this.service.findAll(periodId);
   }
 
   @Get('mine')

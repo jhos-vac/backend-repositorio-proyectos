@@ -38,6 +38,8 @@ export type ProjectDocumentMinAggregateOutputType = {
   id: string | null
   projectId: string | null
   kind: string | null
+  title: string | null
+  description: string | null
   originalName: string | null
   storedName: string | null
   driveFileId: string | null
@@ -51,6 +53,8 @@ export type ProjectDocumentMaxAggregateOutputType = {
   id: string | null
   projectId: string | null
   kind: string | null
+  title: string | null
+  description: string | null
   originalName: string | null
   storedName: string | null
   driveFileId: string | null
@@ -64,6 +68,8 @@ export type ProjectDocumentCountAggregateOutputType = {
   id: number
   projectId: number
   kind: number
+  title: number
+  description: number
   originalName: number
   storedName: number
   driveFileId: number
@@ -87,6 +93,8 @@ export type ProjectDocumentMinAggregateInputType = {
   id?: true
   projectId?: true
   kind?: true
+  title?: true
+  description?: true
   originalName?: true
   storedName?: true
   driveFileId?: true
@@ -100,6 +108,8 @@ export type ProjectDocumentMaxAggregateInputType = {
   id?: true
   projectId?: true
   kind?: true
+  title?: true
+  description?: true
   originalName?: true
   storedName?: true
   driveFileId?: true
@@ -113,6 +123,8 @@ export type ProjectDocumentCountAggregateInputType = {
   id?: true
   projectId?: true
   kind?: true
+  title?: true
+  description?: true
   originalName?: true
   storedName?: true
   driveFileId?: true
@@ -213,6 +225,8 @@ export type ProjectDocumentGroupByOutputType = {
   id: string
   projectId: string
   kind: string
+  title: string | null
+  description: string | null
   originalName: string
   storedName: string | null
   driveFileId: string | null
@@ -249,6 +263,8 @@ export type ProjectDocumentWhereInput = {
   id?: Prisma.StringFilter<"ProjectDocument"> | string
   projectId?: Prisma.StringFilter<"ProjectDocument"> | string
   kind?: Prisma.StringFilter<"ProjectDocument"> | string
+  title?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
+  description?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
   originalName?: Prisma.StringFilter<"ProjectDocument"> | string
   storedName?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
   driveFileId?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
@@ -264,6 +280,8 @@ export type ProjectDocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   originalName?: Prisma.SortOrder
   storedName?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,6 +303,8 @@ export type ProjectDocumentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProjectDocumentWhereInput | Prisma.ProjectDocumentWhereInput[]
   projectId?: Prisma.StringFilter<"ProjectDocument"> | string
   kind?: Prisma.StringFilter<"ProjectDocument"> | string
+  title?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
+  description?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
   originalName?: Prisma.StringFilter<"ProjectDocument"> | string
   size?: Prisma.IntFilter<"ProjectDocument"> | number
   sha256?: Prisma.StringFilter<"ProjectDocument"> | string
@@ -298,6 +318,8 @@ export type ProjectDocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   originalName?: Prisma.SortOrder
   storedName?: Prisma.SortOrderInput | Prisma.SortOrder
   driveFileId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -319,6 +341,8 @@ export type ProjectDocumentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ProjectDocument"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"ProjectDocument"> | string
   kind?: Prisma.StringWithAggregatesFilter<"ProjectDocument"> | string
+  title?: Prisma.StringNullableWithAggregatesFilter<"ProjectDocument"> | string | null
+  description?: Prisma.StringNullableWithAggregatesFilter<"ProjectDocument"> | string | null
   originalName?: Prisma.StringWithAggregatesFilter<"ProjectDocument"> | string
   storedName?: Prisma.StringNullableWithAggregatesFilter<"ProjectDocument"> | string | null
   driveFileId?: Prisma.StringNullableWithAggregatesFilter<"ProjectDocument"> | string | null
@@ -331,6 +355,8 @@ export type ProjectDocumentScalarWhereWithAggregatesInput = {
 export type ProjectDocumentCreateInput = {
   id?: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -345,6 +371,8 @@ export type ProjectDocumentUncheckedCreateInput = {
   id?: string
   projectId: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -357,6 +385,8 @@ export type ProjectDocumentUncheckedCreateInput = {
 export type ProjectDocumentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -371,6 +401,8 @@ export type ProjectDocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -384,6 +416,8 @@ export type ProjectDocumentCreateManyInput = {
   id?: string
   projectId: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -396,6 +430,8 @@ export type ProjectDocumentCreateManyInput = {
 export type ProjectDocumentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -408,6 +444,8 @@ export type ProjectDocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -436,6 +474,8 @@ export type ProjectDocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   storedName?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
@@ -453,6 +493,8 @@ export type ProjectDocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   storedName?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
@@ -466,6 +508,8 @@ export type ProjectDocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   storedName?: Prisma.SortOrder
   driveFileId?: Prisma.SortOrder
@@ -566,6 +610,8 @@ export type ProjectDocumentUncheckedUpdateManyWithoutProjectNestedInput = {
 export type ProjectDocumentCreateWithoutUploadedByInput = {
   id?: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -579,6 +625,8 @@ export type ProjectDocumentUncheckedCreateWithoutUploadedByInput = {
   id?: string
   projectId: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -620,6 +668,8 @@ export type ProjectDocumentScalarWhereInput = {
   id?: Prisma.StringFilter<"ProjectDocument"> | string
   projectId?: Prisma.StringFilter<"ProjectDocument"> | string
   kind?: Prisma.StringFilter<"ProjectDocument"> | string
+  title?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
+  description?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
   originalName?: Prisma.StringFilter<"ProjectDocument"> | string
   storedName?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
   driveFileId?: Prisma.StringNullableFilter<"ProjectDocument"> | string | null
@@ -632,6 +682,8 @@ export type ProjectDocumentScalarWhereInput = {
 export type ProjectDocumentCreateWithoutProjectInput = {
   id?: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -644,6 +696,8 @@ export type ProjectDocumentCreateWithoutProjectInput = {
 export type ProjectDocumentUncheckedCreateWithoutProjectInput = {
   id?: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -683,6 +737,8 @@ export type ProjectDocumentCreateManyUploadedByInput = {
   id?: string
   projectId: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -694,6 +750,8 @@ export type ProjectDocumentCreateManyUploadedByInput = {
 export type ProjectDocumentUpdateWithoutUploadedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -707,6 +765,8 @@ export type ProjectDocumentUncheckedUpdateWithoutUploadedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -719,6 +779,8 @@ export type ProjectDocumentUncheckedUpdateManyWithoutUploadedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -730,6 +792,8 @@ export type ProjectDocumentUncheckedUpdateManyWithoutUploadedByInput = {
 export type ProjectDocumentCreateManyProjectInput = {
   id?: string
   kind?: string
+  title?: string | null
+  description?: string | null
   originalName: string
   storedName?: string | null
   driveFileId?: string | null
@@ -742,6 +806,8 @@ export type ProjectDocumentCreateManyProjectInput = {
 export type ProjectDocumentUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -754,6 +820,8 @@ export type ProjectDocumentUpdateWithoutProjectInput = {
 export type ProjectDocumentUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -766,6 +834,8 @@ export type ProjectDocumentUncheckedUpdateWithoutProjectInput = {
 export type ProjectDocumentUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   storedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   driveFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -781,6 +851,8 @@ export type ProjectDocumentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   projectId?: boolean
   kind?: boolean
+  title?: boolean
+  description?: boolean
   originalName?: boolean
   storedName?: boolean
   driveFileId?: boolean
@@ -796,6 +868,8 @@ export type ProjectDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   projectId?: boolean
   kind?: boolean
+  title?: boolean
+  description?: boolean
   originalName?: boolean
   storedName?: boolean
   driveFileId?: boolean
@@ -811,6 +885,8 @@ export type ProjectDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   projectId?: boolean
   kind?: boolean
+  title?: boolean
+  description?: boolean
   originalName?: boolean
   storedName?: boolean
   driveFileId?: boolean
@@ -826,6 +902,8 @@ export type ProjectDocumentSelectScalar = {
   id?: boolean
   projectId?: boolean
   kind?: boolean
+  title?: boolean
+  description?: boolean
   originalName?: boolean
   storedName?: boolean
   driveFileId?: boolean
@@ -835,7 +913,7 @@ export type ProjectDocumentSelectScalar = {
   createdAt?: boolean
 }
 
-export type ProjectDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "kind" | "originalName" | "storedName" | "driveFileId" | "size" | "sha256" | "uploadedById" | "createdAt", ExtArgs["result"]["projectDocument"]>
+export type ProjectDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "kind" | "title" | "description" | "originalName" | "storedName" | "driveFileId" | "size" | "sha256" | "uploadedById" | "createdAt", ExtArgs["result"]["projectDocument"]>
 export type ProjectDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.ProjectDocument$uploadedByArgs<ExtArgs>
@@ -859,6 +937,8 @@ export type $ProjectDocumentPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     projectId: string
     kind: string
+    title: string | null
+    description: string | null
     originalName: string
     storedName: string | null
     driveFileId: string | null
@@ -1294,6 +1374,8 @@ export interface ProjectDocumentFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectDocument", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectDocument", 'String'>
   readonly kind: Prisma.FieldRef<"ProjectDocument", 'String'>
+  readonly title: Prisma.FieldRef<"ProjectDocument", 'String'>
+  readonly description: Prisma.FieldRef<"ProjectDocument", 'String'>
   readonly originalName: Prisma.FieldRef<"ProjectDocument", 'String'>
   readonly storedName: Prisma.FieldRef<"ProjectDocument", 'String'>
   readonly driveFileId: Prisma.FieldRef<"ProjectDocument", 'String'>

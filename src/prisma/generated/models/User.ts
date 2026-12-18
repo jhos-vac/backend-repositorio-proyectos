@@ -49,6 +49,7 @@ export type UserMinAggregateOutputType = {
   isVerified: boolean | null
   activationToken: string | null
   needsPasswordChange: boolean | null
+  active: boolean | null
   tokenVersion: number | null
   level: number | null
   createdAt: Date | null
@@ -68,6 +69,7 @@ export type UserMaxAggregateOutputType = {
   isVerified: boolean | null
   activationToken: string | null
   needsPasswordChange: boolean | null
+  active: boolean | null
   tokenVersion: number | null
   level: number | null
   createdAt: Date | null
@@ -87,6 +89,7 @@ export type UserCountAggregateOutputType = {
   isVerified: number
   activationToken: number
   needsPasswordChange: number
+  active: number
   tokenVersion: number
   level: number
   createdAt: number
@@ -118,6 +121,7 @@ export type UserMinAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -137,6 +141,7 @@ export type UserMaxAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -156,6 +161,7 @@ export type UserCountAggregateInputType = {
   isVerified?: true
   activationToken?: true
   needsPasswordChange?: true
+  active?: true
   tokenVersion?: true
   level?: true
   createdAt?: true
@@ -262,6 +268,7 @@ export type UserGroupByOutputType = {
   isVerified: boolean
   activationToken: string | null
   needsPasswordChange: boolean
+  active: boolean
   tokenVersion: number
   level: number | null
   createdAt: Date
@@ -304,6 +311,7 @@ export type UserWhereInput = {
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -317,6 +325,7 @@ export type UserWhereInput = {
   createdLinks?: Prisma.ProjectLinkListRelationFilter
   createdProjects?: Prisma.ProjectListRelationFilter
   createdSkills?: Prisma.SkillsListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -332,6 +341,7 @@ export type UserOrderByWithRelationInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrderInput | Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -345,6 +355,7 @@ export type UserOrderByWithRelationInput = {
   createdLinks?: Prisma.ProjectLinkOrderByRelationAggregateInput
   createdProjects?: Prisma.ProjectOrderByRelationAggregateInput
   createdSkills?: Prisma.SkillsOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -363,6 +374,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -376,6 +388,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdLinks?: Prisma.ProjectLinkListRelationFilter
   createdProjects?: Prisma.ProjectListRelationFilter
   createdSkills?: Prisma.SkillsListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -391,6 +404,7 @@ export type UserOrderByWithAggregationInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrderInput | Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -418,6 +432,7 @@ export type UserScalarWhereWithAggregatesInput = {
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  active?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   tokenVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   level?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -435,6 +450,7 @@ export type UserCreateInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -448,6 +464,7 @@ export type UserCreateInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -463,6 +480,7 @@ export type UserUncheckedCreateInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -474,6 +492,7 @@ export type UserUncheckedCreateInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -487,6 +506,7 @@ export type UserUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,6 +520,7 @@ export type UserUpdateInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -515,6 +536,7 @@ export type UserUncheckedUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -526,6 +548,7 @@ export type UserUncheckedUpdateInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -541,6 +564,7 @@ export type UserCreateManyInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -558,6 +582,7 @@ export type UserUpdateManyMutationInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -577,6 +602,7 @@ export type UserUncheckedUpdateManyInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -596,6 +622,7 @@ export type UserCountOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -620,6 +647,7 @@ export type UserMaxOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -639,6 +667,7 @@ export type UserMinOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   activationToken?: Prisma.SortOrder
   needsPasswordChange?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
   level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -898,6 +927,20 @@ export type UserUpdateOneWithoutCreatedLinksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedLinksInput, Prisma.UserUpdateWithoutCreatedLinksInput>, Prisma.UserUncheckedUpdateWithoutCreatedLinksInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type UserCreateWithoutRoleInput = {
   id?: string
   email: string
@@ -909,6 +952,7 @@ export type UserCreateWithoutRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -921,6 +965,7 @@ export type UserCreateWithoutRoleInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -935,6 +980,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -946,6 +992,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -990,6 +1037,7 @@ export type UserScalarWhereInput = {
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   activationToken?: Prisma.StringNullableFilter<"User"> | string | null
   needsPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  active?: Prisma.BoolFilter<"User"> | boolean
   tokenVersion?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -1007,6 +1055,7 @@ export type UserCreateWithoutCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1019,6 +1068,7 @@ export type UserCreateWithoutCareerInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCareerInput = {
@@ -1033,6 +1083,7 @@ export type UserUncheckedCreateWithoutCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1044,6 +1095,7 @@ export type UserUncheckedCreateWithoutCareerInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCareerInput = {
@@ -1083,6 +1135,7 @@ export type UserCreateWithoutCreatedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1095,6 +1148,7 @@ export type UserCreateWithoutCreatedProjectsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentCreateNestedManyWithoutUploadedByInput
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProjectsInput = {
@@ -1110,6 +1164,7 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1120,6 +1175,7 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProjectsInput = {
@@ -1138,6 +1194,7 @@ export type UserCreateWithoutReviewedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1150,6 +1207,7 @@ export type UserCreateWithoutReviewedProjectsInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedProjectsInput = {
@@ -1165,6 +1223,7 @@ export type UserUncheckedCreateWithoutReviewedProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1175,6 +1234,7 @@ export type UserUncheckedCreateWithoutReviewedProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedProjectsInput = {
@@ -1204,6 +1264,7 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1216,6 +1277,7 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUpdateManyWithoutUploadedByNestedInput
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
@@ -1231,6 +1293,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1241,6 +1304,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedProjectsInput = {
@@ -1265,6 +1329,7 @@ export type UserUpdateWithoutReviewedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1277,6 +1342,7 @@ export type UserUpdateWithoutReviewedProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedProjectsInput = {
@@ -1292,6 +1358,7 @@ export type UserUncheckedUpdateWithoutReviewedProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1302,6 +1369,7 @@ export type UserUncheckedUpdateWithoutReviewedProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProjectsInput = {
@@ -1315,6 +1383,7 @@ export type UserCreateWithoutProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1327,6 +1396,7 @@ export type UserCreateWithoutProjectsInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProjectsInput = {
@@ -1342,6 +1412,7 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1352,6 +1423,7 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProjectsInput = {
@@ -1381,6 +1453,7 @@ export type UserUpdateWithoutProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1393,6 +1466,7 @@ export type UserUpdateWithoutProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -1408,6 +1482,7 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1418,6 +1493,7 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedSkillsInput = {
@@ -1431,6 +1507,7 @@ export type UserCreateWithoutCreatedSkillsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1443,6 +1520,7 @@ export type UserCreateWithoutCreatedSkillsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentCreateNestedManyWithoutUploadedByInput
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedSkillsInput = {
@@ -1458,6 +1536,7 @@ export type UserUncheckedCreateWithoutCreatedSkillsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1468,6 +1547,7 @@ export type UserUncheckedCreateWithoutCreatedSkillsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedSkillsInput = {
@@ -1497,6 +1577,7 @@ export type UserUpdateWithoutCreatedSkillsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1509,6 +1590,7 @@ export type UserUpdateWithoutCreatedSkillsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUpdateManyWithoutUploadedByNestedInput
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedSkillsInput = {
@@ -1524,6 +1606,7 @@ export type UserUncheckedUpdateWithoutCreatedSkillsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1534,6 +1617,7 @@ export type UserUncheckedUpdateWithoutCreatedSkillsInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeachingAssignmentsInput = {
@@ -1547,6 +1631,7 @@ export type UserCreateWithoutTeachingAssignmentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1559,6 +1644,7 @@ export type UserCreateWithoutTeachingAssignmentsInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeachingAssignmentsInput = {
@@ -1574,6 +1660,7 @@ export type UserUncheckedCreateWithoutTeachingAssignmentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1584,6 +1671,7 @@ export type UserUncheckedCreateWithoutTeachingAssignmentsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeachingAssignmentsInput = {
@@ -1613,6 +1701,7 @@ export type UserUpdateWithoutTeachingAssignmentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1625,6 +1714,7 @@ export type UserUpdateWithoutTeachingAssignmentsInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingAssignmentsInput = {
@@ -1640,6 +1730,7 @@ export type UserUncheckedUpdateWithoutTeachingAssignmentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1650,6 +1741,7 @@ export type UserUncheckedUpdateWithoutTeachingAssignmentsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUploadedDocumentsInput = {
@@ -1663,6 +1755,7 @@ export type UserCreateWithoutUploadedDocumentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1675,6 +1768,7 @@ export type UserCreateWithoutUploadedDocumentsInput = {
   createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
@@ -1690,6 +1784,7 @@ export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1700,6 +1795,7 @@ export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedDocumentsInput = {
@@ -1729,6 +1825,7 @@ export type UserUpdateWithoutUploadedDocumentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1741,6 +1838,7 @@ export type UserUpdateWithoutUploadedDocumentsInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
@@ -1756,6 +1854,7 @@ export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1766,6 +1865,7 @@ export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedLinksInput = {
@@ -1779,6 +1879,7 @@ export type UserCreateWithoutCreatedLinksInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1791,6 +1892,7 @@ export type UserCreateWithoutCreatedLinksInput = {
   uploadedDocuments?: Prisma.ProjectDocumentCreateNestedManyWithoutUploadedByInput
   createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedLinksInput = {
@@ -1806,6 +1908,7 @@ export type UserUncheckedCreateWithoutCreatedLinksInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1816,6 +1919,7 @@ export type UserUncheckedCreateWithoutCreatedLinksInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedLinksInput = {
@@ -1845,6 +1949,7 @@ export type UserUpdateWithoutCreatedLinksInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1857,6 +1962,7 @@ export type UserUpdateWithoutCreatedLinksInput = {
   uploadedDocuments?: Prisma.ProjectDocumentUpdateManyWithoutUploadedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedLinksInput = {
@@ -1872,6 +1978,7 @@ export type UserUncheckedUpdateWithoutCreatedLinksInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1880,6 +1987,131 @@ export type UserUncheckedUpdateWithoutCreatedLinksInput = {
   teachingAssignments?: Prisma.TeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   reviewedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutReviewedByNestedInput
   uploadedDocuments?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
+  createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  email: string
+  password: string
+  name: string
+  image?: string | null
+  resetToken?: string | null
+  resetTokenExpiry?: Date | string | null
+  isVerified?: boolean
+  activationToken?: string | null
+  needsPasswordChange?: boolean
+  active?: boolean
+  tokenVersion?: number
+  level?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  career: Prisma.CareerCreateNestedOneWithoutUsersInput
+  projects?: Prisma.UserProjectCreateNestedManyWithoutUserInput
+  teachingAssignments?: Prisma.TeacherAssignmentCreateNestedManyWithoutTeacherInput
+  reviewedProjects?: Prisma.ProjectCreateNestedManyWithoutReviewedByInput
+  uploadedDocuments?: Prisma.ProjectDocumentCreateNestedManyWithoutUploadedByInput
+  createdLinks?: Prisma.ProjectLinkCreateNestedManyWithoutCreatedByInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutUserInput
+  createdSkills?: Prisma.SkillsCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  email: string
+  password: string
+  name: string
+  image?: string | null
+  roleId: string
+  careerId: string
+  resetToken?: string | null
+  resetTokenExpiry?: Date | string | null
+  isVerified?: boolean
+  activationToken?: string | null
+  needsPasswordChange?: boolean
+  active?: boolean
+  tokenVersion?: number
+  level?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.UserProjectUncheckedCreateNestedManyWithoutUserInput
+  teachingAssignments?: Prisma.TeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  reviewedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutReviewedByInput
+  uploadedDocuments?: Prisma.ProjectDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdLinks?: Prisma.ProjectLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
+  createdSkills?: Prisma.SkillsUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  career?: Prisma.CareerUpdateOneRequiredWithoutUsersNestedInput
+  projects?: Prisma.UserProjectUpdateManyWithoutUserNestedInput
+  teachingAssignments?: Prisma.TeacherAssignmentUpdateManyWithoutTeacherNestedInput
+  reviewedProjects?: Prisma.ProjectUpdateManyWithoutReviewedByNestedInput
+  uploadedDocuments?: Prisma.ProjectDocumentUpdateManyWithoutUploadedByNestedInput
+  createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
+  createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  careerId?: Prisma.StringFieldUpdateOperationsInput | string
+  resetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.UserProjectUncheckedUpdateManyWithoutUserNestedInput
+  teachingAssignments?: Prisma.TeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  reviewedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutReviewedByNestedInput
+  uploadedDocuments?: Prisma.ProjectDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
 }
@@ -1896,6 +2128,7 @@ export type UserCreateManyRoleInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1913,6 +2146,7 @@ export type UserUpdateWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1925,6 +2159,7 @@ export type UserUpdateWithoutRoleInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -1939,6 +2174,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1950,6 +2186,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -1964,6 +2201,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1982,6 +2220,7 @@ export type UserCreateManyCareerInput = {
   isVerified?: boolean
   activationToken?: string | null
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: number
   level?: number | null
   createdAt?: Date | string
@@ -1999,6 +2238,7 @@ export type UserUpdateWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2011,6 +2251,7 @@ export type UserUpdateWithoutCareerInput = {
   createdLinks?: Prisma.ProjectLinkUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCareerInput = {
@@ -2025,6 +2266,7 @@ export type UserUncheckedUpdateWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2036,6 +2278,7 @@ export type UserUncheckedUpdateWithoutCareerInput = {
   createdLinks?: Prisma.ProjectLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   createdSkills?: Prisma.SkillsUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutCareerInput = {
@@ -2050,6 +2293,7 @@ export type UserUncheckedUpdateManyWithoutCareerInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   needsPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2069,6 +2313,7 @@ export type UserCountOutputType = {
   createdLinks: number
   createdProjects: number
   createdSkills: number
+  notifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2079,6 +2324,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdLinks?: boolean | UserCountOutputTypeCountCreatedLinksArgs
   createdProjects?: boolean | UserCountOutputTypeCountCreatedProjectsArgs
   createdSkills?: boolean | UserCountOutputTypeCountCreatedSkillsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -2140,6 +2386,13 @@ export type UserCountOutputTypeCountCreatedSkillsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.SkillsWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2154,6 +2407,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2167,6 +2421,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdLinks?: boolean | Prisma.User$createdLinksArgs<ExtArgs>
   createdProjects?: boolean | Prisma.User$createdProjectsArgs<ExtArgs>
   createdSkills?: boolean | Prisma.User$createdSkillsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2183,6 +2438,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2204,6 +2460,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
@@ -2225,13 +2482,14 @@ export type UserSelectScalar = {
   isVerified?: boolean
   activationToken?: boolean
   needsPasswordChange?: boolean
+  active?: boolean
   tokenVersion?: boolean
   level?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "name" | "image" | "roleId" | "careerId" | "resetToken" | "resetTokenExpiry" | "isVerified" | "activationToken" | "needsPasswordChange" | "tokenVersion" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "name" | "image" | "roleId" | "careerId" | "resetToken" | "resetTokenExpiry" | "isVerified" | "activationToken" | "needsPasswordChange" | "active" | "tokenVersion" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   career?: boolean | Prisma.CareerDefaultArgs<ExtArgs>
@@ -2242,6 +2500,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdLinks?: boolean | Prisma.User$createdLinksArgs<ExtArgs>
   createdProjects?: boolean | Prisma.User$createdProjectsArgs<ExtArgs>
   createdSkills?: boolean | Prisma.User$createdSkillsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2265,6 +2524,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdLinks: Prisma.$ProjectLinkPayload<ExtArgs>[]
     createdProjects: Prisma.$ProjectPayload<ExtArgs>[]
     createdSkills: Prisma.$SkillsPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2279,6 +2539,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isVerified: boolean
     activationToken: string | null
     needsPasswordChange: boolean
+    active: boolean
     tokenVersion: number
     level: number | null
     createdAt: Date
@@ -2686,6 +2947,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdLinks<T extends Prisma.User$createdLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdProjects<T extends Prisma.User$createdProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdSkills<T extends Prisma.User$createdSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SkillsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2727,6 +2989,7 @@ export interface UserFieldRefs {
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly activationToken: Prisma.FieldRef<"User", 'String'>
   readonly needsPasswordChange: Prisma.FieldRef<"User", 'Boolean'>
+  readonly active: Prisma.FieldRef<"User", 'Boolean'>
   readonly tokenVersion: Prisma.FieldRef<"User", 'Int'>
   readonly level: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -3292,6 +3555,30 @@ export type User$createdSkillsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.SkillsScalarFieldEnum | Prisma.SkillsScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

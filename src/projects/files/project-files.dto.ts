@@ -8,6 +8,18 @@ export class UploadDocumentDto {
   @IsOptional()
   @IsIn(DOC_KINDS)
   kind?: (typeof DOC_KINDS)[number];
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() || undefined : value))
+  @IsString()
+  @MaxLength(150)
+  title?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() || undefined : value))
+  @IsString()
+  @MaxLength(1000)
+  description?: string;
 }
 
 export class CreateLinkDto {
@@ -27,7 +39,7 @@ export class CreateLinkDto {
   /** Tag (v1.0.0) o commit de la versión final */
   @IsOptional()
   @IsString()
-  @Matches(/^[A-Za-z0-9._\/-]{1,80}$/, { message: 'La versión solo admite letras, números, . _ - y /.' })
+  @Matches(/^[A-Za-z0-9._/-]{1,80}$/, { message: 'La versión solo admite letras, números, . _ - y /.' })
   ref?: string;
 
   @IsOptional()

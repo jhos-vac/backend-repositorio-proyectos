@@ -13,6 +13,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { UserModel as User } from 'src/prisma/generated/models/User'; 
 import { Prisma } from 'src/prisma/generated/client';
 import { isAdmin as isAdminUser } from 'src/common/access';
+import { PaginationDto } from 'src/Libs/common';
 
 @Injectable()
 export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, UpdateSkillDto> {
@@ -21,7 +22,7 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
   }
 
   async createWithUser(createSkillDto: CreateSkillDto, user: User) {
-    const { createdBy, ...rest } = createSkillDto;
+    const { createdBy: _createdBy, ...rest } = createSkillDto;
 
     try {
       // Intentamos crear la habilidad
@@ -42,6 +43,22 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
     }
   }
 
+  /** Lista de tecnologías con cuántos proyectos usan cada una (pantalla de tecnologías). */
+  async findAll(paginationDto?: PaginationDto) {
+    return this.findManyPaginated(
+      { include: { _count: { select: { projectSkills: true } } } },
+      paginationDto,
+    );
+  }
+
+  /** Búsqueda por nombre (`?search=`), sin distinguir mayúsculas. */
+  protected async buildSearchWhere(baseWhere: any, searchTerm: string) {
+    const term = searchTerm.trim();
+    if (!term) return baseWhere;
+    const byName = { name: { contains: term, mode: 'insensitive' as const } };
+    return baseWhere ? { AND: [baseWhere, byName] } : byName;
+  }
+
   async updateWithPermission(id: string, updateSkillDto: UpdateSkillDto, user: User) {
     const skill = await this.prismaService.skills.findUnique({ where: { id } });
 
@@ -56,7 +73,7 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
       throw new ForbiddenException('No tienes permiso para editar esta habilidad.');
     }
 
-    const { createdBy, ...rest } = updateSkillDto;
+    const { createdBy: _createdBy, ...rest } = updateSkillDto;
 
     return this.prismaService.skills.update({
       where: { id },
@@ -68,20 +85,16 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
   }
 
   async getSkillsByProjectId(projectId: string): Promise<SkillsModel[]> {
-    try{
-      const skills = await this.prismaService.skills.findMany({
-        where: {
-          projectSkills: {
-            some: {
-              projectId: projectId,
-            }
+    const skills = await this.prismaService.skills.findMany({
+      where: {
+        projectSkills: {
+          some: {
+            projectId: projectId,
           }
-        },
-      });
-      return skills;
-    }catch (error) {
-      throw error;
-    }
+        }
+      },
+    });
+    return skills;
   }
 
   async removeWithPermission(id: string, user: User) {
@@ -95,17 +108,12 @@ export class SkillsService extends BaseService<SkillsModel, CreateSkillDto, Upda
 
   // --- NUEVO: Sobrescribimos el método remove para limpiar relaciones ---
   async remove(id: string): Promise<SkillsModel> {
-    try {
-      // 1. Primero eliminamos las referencias en la tabla intermedia (projectSkills)
-      await this.prismaService.projectSkills.deleteMany({
-        where: { skillId: id }
-      });
+    // 1. Primero eliminamos las referencias en la tabla intermedia (projectSkills)
+    await this.prismaService.projectSkills.deleteMany({
+      where: { skillId: id }
+    });
 
-      // 2. Luego llamamos al método remove original del BaseService para borrar la Skill
-      return super.remove(id);
-    } catch (error) {
-      // Si ocurre algo inesperado, relanzamos el error
-      throw error;
-    }
+    // 2. Luego llamamos al método remove original del BaseService para borrar la Skill
+    return super.remove(id);
   }
 }

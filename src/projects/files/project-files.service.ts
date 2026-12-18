@@ -1,5 +1,5 @@
 import {
-  BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException,
+  BadRequestException, ConflictException, Injectable, Logger, NotFoundException,
   InternalServerErrorException, ServiceUnavailableException,
 } from '@nestjs/common';
 import { createHash, randomUUID } from 'crypto';
@@ -43,20 +43,22 @@ export class ProjectFilesService {
   async listDocuments(id: string, user: AuthUser) {
     await this.projects.findOne(id, user); // visibilidad del proyecto
     return this.prisma.project.findUnique({ where: { id } }).documents({
-      select: { id: true, kind: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
+      select: { id: true, kind: true, title: true, description: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
       orderBy: { createdAt: 'desc' },
     });
   }
 
   private cleanName(raw: string) {
     let n = Buffer.from(raw || 'documento.pdf', 'latin1').toString('utf8'); // multer entrega latin1
+    // eslint-disable-next-line no-control-regex -- se quitan a proposito los caracteres de control del nombre
     n = n.split(/[\\/]/).pop()!.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, '').trim();
     if (!n) n = 'documento.pdf';
     if (!/\.pdf$/i.test(n)) n += '.pdf';
     return n.slice(-150);
   }
 
-  async upload(id: string, file: Express.Multer.File | undefined, kind: string | undefined, user: AuthUser) {
+  async upload(id: string, file: Express.Multer.File | undefined, meta: { kind?: string; title?: string; description?: string }, user: AuthUser) {
+    const { kind, title, description } = meta;
     if (!file) throw new BadRequestException('Adjunta un archivo PDF en el campo "file".');
     const project: any = await this.forManage(id, user);
 
@@ -97,10 +99,10 @@ export class ProjectFilesService {
     try {
       const doc = await this.prisma.projectDocument.create({
         data: {
-          projectId: project.id, kind: kind ?? 'otro', originalName,
+          projectId: project.id, kind: kind ?? 'otro', title: title ?? null, description: description ?? null, originalName,
           storedName, driveFileId, size: buf.length, sha256, uploadedById: user.id,
         },
-        select: { id: true, kind: true, originalName: true, size: true, sha256: true, createdAt: true },
+        select: { id: true, kind: true, title: true, description: true, originalName: true, size: true, sha256: true, createdAt: true, uploadedBy: { select: { id: true, name: true } } },
       });
       return doc;
     } catch (e) {
@@ -123,8 +125,16 @@ export class ProjectFilesService {
     const where = doc.driveFileId ? `Drive ${doc.driveFileId}` : `disco ${doc.storedName}`;
     let buf: Buffer;
     try {
-      if (doc.driveFileId) buf = await this.drive.download(doc.driveFileId);
-      else if (doc.storedName) buf = await fs.readFile(docPath(doc.storedName));
+      if (doc.driveFileId) {
+        try {
+          buf = await this.drive.download(doc.driveFileId);
+        } catch (e) {
+          // BE-15: durante la migración el PDF sigue también en disco; si Drive falla, se usa esa copia
+          if (!doc.storedName) throw e;
+          this.log.warn(`Drive no respondió para ${doc.driveFileId}; se usa la copia en disco`);
+          buf = await fs.readFile(docPath(doc.storedName));
+        }
+      } else if (doc.storedName) buf = await fs.readFile(docPath(doc.storedName));
       else throw new Error('sin ubicación');
     } catch (e: any) {
       this.log.error(`Archivo no disponible (${where}): ${e?.message ?? e}`);

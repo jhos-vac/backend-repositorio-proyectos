@@ -19,8 +19,19 @@ def call(method,path,token=None,body=None,headers=None,raw=None,ctype="applicati
         with urllib.request.urlopen(req) as r: return r.status,r.read(),r.headers
     except urllib.error.HTTPError as e: return e.code,e.read(),e.headers
 def J(b): return json.loads(b) if b else None
+# BE-02: el refresh token llega en la cookie httpOnly rd_refresh, no en el cuerpo
+def cookie_of(h):
+    for v in (h.get_all("Set-Cookie") or []):
+        if v.startswith("rd_refresh="): return v
+    return None
+def ref_of(h):
+    c=cookie_of(h); return c.split(";",1)[0].split("=",1)[1] if c else None
+def refresh(tok):
+    return call("POST","/api/auth/refresh-token",headers={"Cookie":f"rd_refresh={tok}"} if tok else None)
 def login(e,p):
-    s,b,_=call("POST","/api/auth/login",body={"email":e,"password":p}); return s,J(b)
+    s,b,h=call("POST","/api/auth/login",body={"email":e,"password":p}); d=J(b)
+    if isinstance(d,dict): d["_body_has_refresh"]="refreshToken" in d; d["refreshToken"]=ref_of(h); d["_cookie"]=cookie_of(h)
+    return s,d
 def b64(d): return base64.urlsafe_b64encode(d).rstrip(b"=").decode()
 def forge(payload,secret,alg="HS256"):
     h=b64(json.dumps({"alg":alg,"typ":"JWT"}).encode()); p=b64(json.dumps(payload).encode())
@@ -30,10 +41,14 @@ def forge(payload,secret,alg="HS256"):
 print("== JWT")
 s,a=login("luis@gmail.com","Admin#Test2026x"); ok(s==200,"login admin")
 acc,ref=a["accessToken"],a["refreshToken"]
+ok(not a["_body_has_refresh"],"el refresh token ya no viene en el cuerpo del login")
+ck=(a["_cookie"] or "").lower()
+ok(bool(ref) and "httponly" in ck and "samesite=strict" in ck and "path=/api/auth" in ck,"login deja cookie rd_refresh HttpOnly, SameSite=Strict, Path=/api/auth")
 uid=a["userId"]
 ok(call("GET","/api/users",acc)[0]==200,"access válido -> 200")
 ok(call("GET","/api/users",ref)[0]==401,"refresh usado como access -> 401")
-s,b,_=call("POST","/api/auth/refresh-token",body={"refreshToken":acc}); ok(s==401,"access usado como refresh -> 401")
+s,b,_=refresh(acc); ok(s==401,"access usado como refresh -> 401")
+ok(call("POST","/api/auth/refresh-token",body={"refreshToken":ref})[0]==401,"refresh en el cuerpo (sin cookie) ya no se acepta -> 401")
 now=int(time.time())
 ok(call("GET","/api/users",forge({"sub":uid,"typ":"access","tv":0,"exp":now+600},"otro-secreto-cualquiera-1234567890abcd"))[0]==401,"firma con secreto ajeno -> 401")
 ok(call("GET","/api/users",forge({"sub":uid,"typ":"access","tv":0,"exp":now+600},"x","none"))[0]==401,"alg=none -> 401")
@@ -42,7 +57,7 @@ ok(call("GET","/api/users",forge({"sub":uid,"typ":"access","tv":0,"exp":now+600}
 ok(call("GET","/api/users",forge({"id":uid,"exp":now+600},S1))[0]==401,"payload viejo {id} sin typ -> 401")
 ok(call("GET","/api/users",forge({"sub":uid,"typ":"access","tv":99,"exp":now+600},S1))[0]==401,"tokenVersion incorrecto -> 401")
 ok(call("GET","/api/users","basura.basura.basura")[0]==401,"token basura -> 401")
-s,b,_=call("POST","/api/auth/refresh-token",body={"refreshToken":ref}); ok(s==200 and "accessToken" in J(b),"refresh válido renueva")
+s,b,h=refresh(ref); ok(s==200 and "accessToken" in J(b) and "refreshToken" not in J(b) and bool(ref_of(h)),"refresh válido renueva (nuevo token solo en la cookie)")
 
 print("== Login / enumeración")
 s1,b1,_=call("POST","/api/auth/login",body={"email":"noexiste@gmail.com","password":"Xx1234567"})
@@ -136,20 +151,22 @@ print("== Cabeceras y CORS")
 s,_,h=call("GET","/api",headers={"Origin":"https://evil-app.vercel.app"})
 ok("access-control-allow-origin" not in {k.lower() for k in h.keys()},"origen *.vercel.app arbitrario NO permitido")
 s,_,h=call("GET","/api",headers={"Origin":"http://localhost:5173"}); ok(h.get("Access-Control-Allow-Origin")=="http://localhost:5173","origen del frontend permitido")
+ok(h.get("Access-Control-Allow-Credentials")=="true","CORS permite credenciales (cookie de refresh)")
 ok("x-powered-by" not in {k.lower() for k in h.keys()},"sin X-Powered-By")
 ok(h.get("X-Content-Type-Options")=="nosniff","helmet: nosniff")
 
 print("== Cambio de clave / logout revocan sesiones")
 s,x=login(email,"Alumno#2026x"); old_acc,old_ref=x["accessToken"],x["refreshToken"]
-s,b,_=call("PATCH",f"/api/users/{uid2}/change-password",old_acc,body={"oldPassword":"Alumno#2026x","newPassword":"Otra#Clave2027"})
-d=J(b); ok(s==200 and "accessToken" in d,"change-password devuelve tokens nuevos")
+s,b,_h=call("PATCH",f"/api/users/{uid2}/change-password",old_acc,body={"oldPassword":"Alumno#2026x","newPassword":"Otra#Clave2027"})
+d=J(b); d["refreshToken"]=ref_of(_h); ok(s==200 and "accessToken" in d and bool(d["refreshToken"]),"change-password devuelve access nuevo y refresh en cookie")
 ok(call("GET",f"/api/users/{uid2}",old_acc)[0]==401,"access anterior revocado tras cambiar clave")
-ok(call("POST","/api/auth/refresh-token",body={"refreshToken":old_ref})[0]==401,"refresh anterior revocado")
+ok(refresh(old_ref)[0]==401,"refresh anterior revocado")
 ok(call("GET",f"/api/users/{uid2}",d["accessToken"])[0]==200,"tokens nuevos funcionan")
 ok(call("PATCH",f"/api/users/{uid2}/change-password",d["accessToken"],body={"oldPassword":"mala","newPassword":"Otra#Clave2028"})[0]==400,"clave actual incorrecta -> 400")
-ok(call("POST","/api/auth/logout",d["accessToken"])[0]==200,"logout")
+s,_,h=call("POST","/api/auth/logout",d["accessToken"]); c=(cookie_of(h) or "").lower()
+ok(s==200 and c.startswith("rd_refresh=;") and ("expires=thu, 01 jan 1970" in c or "max-age=0" in c),"logout borra la cookie")
 ok(call("GET",f"/api/users/{uid2}",d["accessToken"])[0]==401,"access revocado tras logout")
-ok(call("POST","/api/auth/refresh-token",body={"refreshToken":d["refreshToken"]})[0]==401,"refresh revocado tras logout")
+ok(refresh(d["refreshToken"])[0]==401,"refresh revocado tras logout")
 ok(call("DELETE",f"/api/users/{uid2}",acc)[0]==200,"ADMIN elimina usuario de prueba")
 ok(call("GET",f"/api/users/{uid2}",ut)[0]==401,"usuario eliminado pierde acceso al instante")
 print("\nRESULTADO:","OK" if fails==0 else f"{fails} FALLOS"); sys.exit(1 if fails else 0)

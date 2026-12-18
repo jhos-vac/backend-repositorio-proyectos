@@ -59,8 +59,8 @@ async function bootstrap() {
             logger.warn(`CORS bloqueado para el origen: ${origin}`);
             callback(null, false);
         },
-        // La API usa Bearer token, no cookies: no se necesitan credenciales.
-        credentials: false,
+        // BE-02: el refresh token va en una cookie httpOnly (solo /api/auth); el resto usa Bearer.
+        credentials: true,
         methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
         allowedHeaders: 'Content-Type, Accept, Authorization',
     });
