@@ -1,5 +1,5 @@
 import {
-  BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException,
+  BadRequestException, ConflictException, Injectable, Logger, NotFoundException,
   InternalServerErrorException, ServiceUnavailableException,
 } from '@nestjs/common';
 import { createHash, randomUUID } from 'crypto';
@@ -50,6 +50,7 @@ export class ProjectFilesService {
 
   private cleanName(raw: string) {
     let n = Buffer.from(raw || 'documento.pdf', 'latin1').toString('utf8'); // multer entrega latin1
+    // eslint-disable-next-line no-control-regex -- se quitan a proposito los caracteres de control del nombre
     n = n.split(/[\\/]/).pop()!.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, '').trim();
     if (!n) n = 'documento.pdf';
     if (!/\.pdf$/i.test(n)) n += '.pdf';
