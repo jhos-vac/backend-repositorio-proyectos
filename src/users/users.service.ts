@@ -3,7 +3,6 @@ import {
   NotFoundException, 
   InternalServerErrorException, 
   ConflictException,
-  ForbiddenException,
   BadRequestException 
 } from '@nestjs/common';
 import { AuthService } from 'src/auth/auth.service';

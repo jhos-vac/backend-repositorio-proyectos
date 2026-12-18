@@ -12,18 +12,14 @@ export class UsersProjectsService extends BaseService<UserProjectModel, CreateUs
   }
 
   async findByUserId(userId: string) {
-    try {
-      const userProjects = await this.prisma.userProject.findMany({
-        where: {
-          userId: userId,
-        },
-        include: {
-          project: true,
-        },
-      });
-      return userProjects;
-    } catch (error) {
-      throw error;
-    }
+    const userProjects = await this.prisma.userProject.findMany({
+      where: {
+        userId: userId,
+      },
+      include: {
+        project: true,
+      },
+    });
+    return userProjects;
   }
 }

@@ -2,7 +2,7 @@ import { registerDecorator, ValidationOptions, ValidatorConstraint, ValidatorCon
 
 @ValidatorConstraint({ async: false })
 export class IsValidProjectYearConstraint implements ValidatorConstraintInterface {
-  validate(dateStr: string, args: ValidationArguments) {
+  validate(dateStr: string, _args: ValidationArguments) {
     if (!dateStr) return true;
     
     const date = new Date(dateStr);
@@ -14,14 +14,14 @@ export class IsValidProjectYearConstraint implements ValidatorConstraintInterfac
     return year >= currentYear - 1 && year <= currentYear + 1;
   }
 
-  defaultMessage(args: ValidationArguments) {
+  defaultMessage(_args: ValidationArguments) {
     const currentYear = new Date().getFullYear();
     return `La fecha debe ser del año anterior (${currentYear - 1}), actual (${currentYear}) o siguiente (${currentYear + 1})`;
   }
 }
 
 export function IsCurrentOrNextYear(validationOptions?: ValidationOptions) {
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
       target: object.constructor,
       propertyName: propertyName,
